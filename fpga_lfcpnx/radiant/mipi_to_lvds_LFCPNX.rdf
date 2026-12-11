@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RadiantProject version="4.2" radiant="2026.1.0.37.0" title="rd_mipi_to_lvds_LFCPNX" device="LFCPNX-100-7LFG672I" performance_grade="7_High-Performance_1.0V" family_int="jd5d00" device_int="jd5d80" package_int="LFG672" operation_int="IND" speed_int="10" default_implementation="impl_1">
+    <Options/>
+    <Implementation title="impl_1" dir="impl_1" description="impl_1" synthesis="synplify" default_strategy="Strategy1">
+        <Options def_top="rgb2rgb" top="mipi2lvds_LFCPNX"/>
+        <Source name="src/rtl/synthesis_directives.v" type="Verilog" type_short="Verilog">
+            <Options/>
+        </Source>
+        <Source name="src/rtl/mipi2lvds_LFCPNX.v" type="Verilog" type_short="Verilog">
+            <Options top_module="mipi2lvds_LFCPNX"/>
+        </Source>
+        <Source name="src/rtl/i2c_slave.v" type="Verilog" type_short="Verilog">
+            <Options/>
+        </Source>
+        <Source name="src/rtl/raw2rgb.v" type="Verilog" type_short="Verilog">
+            <Options/>
+        </Source>
+        <Source name="src/rtl/rgb2rgb.v" type="Verilog" type_short="Verilog">
+            <Options/>
+        </Source>
+        <Source name="src/ip/rx_dphy/rx_dphy.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="src/ip/byte2pix/byte2pix.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="src/ip/tx_lvds/tx_lvds.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="src/ip/int_gpll/int_gpll.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="src/ip/int_osc/int_osc.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="src/ip/i2c_target/i2c_target.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="src/constraints/mipi_to_lvds_LFCPNX.pdc" type="Physical Constraints File" type_short="PDC">
+            <Options/>
+        </Source>
+    </Implementation>
+    <Strategy name="Strategy1" file="rd_mipi2lvds_LFCPNX1.sty"/>
+</RadiantProject>

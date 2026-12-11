@@ -1,0 +1,11 @@
+`define NUM_FRAMES 2
+`define TOTAL_LINE 3
+`define HFRONT_PORCH 88
+`define HSYNC_PULSE 44
+`define HBACK_PORCH 148
+`define VFRONT_PORCH 4
+`define VSYNC_PULSE 5
+`define VBACK_PORCH 36
+`define WC 8640
+`define INIT_DRIVE_DELAY 5000000 
+`define REG_ACCESS

@@ -1,0 +1,296 @@
+#-------------------------------------------------------------------------------
+# Generated IP Settings
+# LDC File: \sw\dphytx_ip\constraints\dphytx_ip.ldc
+#-------------------------------------------------------------------------------
+set dphytx_ip_device "LAV-AT-E70"
+set dphytx_ip_device_int "ap6a400ce"
+set dphytx_ip_package "LFG1156"
+set dphytx_ip_package_int "LFG1156"
+set dphytx_ip_speed "3"
+set dphytx_ip_speed_int "3"
+set dphytx_ip_operation "Commercial"
+set dphytx_ip_family "LAV-AT"
+set dphytx_ip_architecture "ap6a00b"
+set dphytx_ip_partnumber "LAV-AT-E70-3LFG1156C"
+set dphytx_ip_WRAPPER_INST "lscc_dphy_tx_inst"
+set dphytx_ip_FAMILY "LAV-AT"
+set dphytx_ip_DEVICE "LAV-AT-E70"
+set dphytx_ip_TX_INTF "CSI2"
+set dphytx_ip_DPHY_IP "LATTICE"
+set dphytx_ip_NUM_TX_LANE 4
+set dphytx_ip_GEAR 8
+set dphytx_ip_DAT_INTLVD "OFF"
+set dphytx_ip_CIL_BYPASS "CIL_BYPASSED"
+set dphytx_ip_PKT_FORMAT "ON"
+set dphytx_ip_PKTHDR_FIFO_IMPL "HARD_IP"
+set dphytx_ip_LMMI "ON"
+set dphytx_ip_CSRCMD_IMPL "SYNC"
+set dphytx_ip_FREQ_CHANGE_TEST "OFF"
+set dphytx_ip_AXI4 "OFF"
+set dphytx_ip_PERIODIC_SKEWCAL "OFF"
+set dphytx_ip_FRAME_CNT_ENABLE "OFF"
+set dphytx_ip_FRAME_CNT_VAL 2
+set dphytx_ip_LINE_CNT_ENABLE "OFF"
+set dphytx_ip_VCX_EN "OFF"
+set dphytx_ip_EOTP_ENABLE "OFF"
+set dphytx_ip_LPTXESC "DISABLE"
+set dphytx_ip_BTA "DISABLE"
+set dphytx_ip_BYTE_ESC_CLOCKS "ASYNC"
+set dphytx_ip_TX_LINE_RATE_PER_LANE 800.000000
+set dphytx_ip_DELAYB_DEL_VALUE "50"
+set dphytx_ip_DELAYB_COARSE_DELAY "0NS"
+set dphytx_ip_CLK_MODE "HS_ONLY"
+set dphytx_ip_MAN_HSCLKCTRL_EN "OFF"
+set dphytx_ip_CTRL_CLK_EN "ON"
+set dphytx_ip_PLL_MODE "EXTERNAL"
+set dphytx_ip_ECLK_SCLK_ENABLE "ON"
+set dphytx_ip_BYTERST_MODE "SYNC"
+set dphytx_ip_REF_CLOCK_FREQ 100.000000
+set dphytx_ip_HSEL "DISABLED"
+set dphytx_ip_CN "11000"
+set dphytx_ip_CM "10000000"
+set dphytx_ip_CO "001"
+set dphytx_ip_TST "1001"
+set dphytx_ip_RSEL "01"
+set dphytx_ip_N 4
+set dphytx_ip_M 64
+set dphytx_ip_O 2
+set dphytx_ip_BYTE_CLK_FREQ 100.000000
+set dphytx_ip_TINIT_COUNT "ON"
+set dphytx_ip_TINIT_VALUE 1000
+set dphytx_ip_MISC_ON "ON"
+set dphytx_ip_T_LPX 6
+set dphytx_ip_T_DATPREP 5
+set dphytx_ip_T_SKEWCAL_HSZERO 10
+set dphytx_ip_T_DAT_HSZERO 13
+set dphytx_ip_T_DATTRAIL 9
+set dphytx_ip_T_DATEXIT 12
+set dphytx_ip_T_CLKPREP 4
+set dphytx_ip_T_CLK_HSZERO 28
+set dphytx_ip_T_CLKPRE 0
+set dphytx_ip_T_CLKPOST 14
+set dphytx_ip_T_CLKTRAIL 7
+set dphytx_ip_T_CLKEXIT 12
+set dphytx_ip_T_SKEWCAL_INIT 4097
+set dphytx_ip_T_SKEWCAL_PERIOD 129
+
+#-------------------------------------------------------------------------------
+# GENERAL NOTES
+#
+# This file contains 2 sections:
+#
+# Section 1: Settings
+#   This section is provided to complement Section 2. This is for evaluation
+#   purposes only. You must define the correct clock targets based on system-
+#   level design.
+#
+# Section 2: Evaluation Part
+#   This section is provided for evaluation purposes only of the IP and should 
+#   be used to give you starting point for constraints of the system-level
+#   design. You need to provide proper timing and physical design constraints 
+#   to ensure that your design meets the desired performance goals on the FPGA.
+#
+#-------------------------------------------------------------------------------
+
+
+
+
+#-------------------------------------------------------------------------------
+# SECTION 1: SETTINGS (for evaluation)
+#-------------------------------------------------------------------------------
+#-- Timing performance margin check
+#   The 10% margin in fabric clocks is intended solely for evaluation purposes. 
+#   In actual project scenarios, it is at your discretion to determine the 
+#   appropriate  margin and approach for achieving timing closure, based on 
+#   design requirements and constraints.
+#   Nexus: 200MHz max fabric speed
+#   Avant: 250MHz max fabric speed			 
+
+  set dphytx_ip_REF_CLOCK_FREQ_MAR         [expr {double($dphytx_ip_REF_CLOCK_FREQ*1.10)}]
+  if {$dphytx_ip_FAMILY != "LAV-AT"} {
+    if {$dphytx_ip_DPHY_IP == "MIXEL" && $dphytx_ip_PLL_MODE == "INTERNAL"} {
+      if {$dphytx_ip_GEAR == 8 && $dphytx_ip_REF_CLOCK_FREQ_MAR > 106.667} {
+        set dphytx_ip_REF_CLOCK_FREQ_MAR         106.667
+      } elseif {$dphytx_ip_GEAR == 16 && $dphytx_ip_REF_CLOCK_FREQ_MAR > 128.0} {
+        set dphytx_ip_REF_CLOCK_FREQ_MAR         128.0
+      }
+    } elseif {$dphytx_ip_REF_CLOCK_FREQ_MAR > 200} {
+      set dphytx_ip_REF_CLOCK_FREQ_MAR         200.0
+    }
+  } elseif {$dphytx_ip_FAMILY == "LAV-AT" && $dphytx_ip_REF_CLOCK_FREQ_MAR > 250} {
+    set dphytx_ip_REF_CLOCK_FREQ_MAR         250.0
+  }
+	
+  set dphytx_ip_LMMI_CLOCK_FREQ_MAR       [expr {double($dphytx_ip_REF_CLOCK_FREQ*1.10)}] 
+  if {$dphytx_ip_DPHY_IP == "LATTICE"} {
+    if {$dphytx_ip_FAMILY != "LAV-AT" && $dphytx_ip_LMMI_CLOCK_FREQ_MAR > 200} {
+      set dphytx_ip_LMMI_CLOCK_FREQ_MAR        200.0
+    } elseif {$dphytx_ip_FAMILY == "LAV-AT" && $dphytx_ip_LMMI_CLOCK_FREQ_MAR > 250} {
+      set dphytx_ip_LMMI_CLOCK_FREQ_MAR        250.0
+    }
+  } else {
+    if {$dphytx_ip_LMMI_CLOCK_FREQ_MAR > 64.935} {
+      set dphytx_ip_LMMI_CLOCK_FREQ_MAR   64.935
+    } 
+  }
+    
+  set dphytx_ip_BYTE_CLK_FREQ_MAR        [expr {double($dphytx_ip_BYTE_CLK_FREQ*1.10)}]
+  if {$dphytx_ip_FAMILY != "LAV-AT" && $dphytx_ip_BYTE_CLK_FREQ_MAR > 200} {
+    set dphytx_ip_BYTE_CLK_FREQ_MAR        200.0
+  } elseif {$dphytx_ip_FAMILY == "LAV-AT" && $dphytx_ip_BYTE_CLK_FREQ_MAR > 250} {
+    set dphytx_ip_BYTE_CLK_FREQ_MAR        250.0
+  }
+ 
+  set dphytx_ip_TX_LINE_RATE_PER_LANE_MAR           [expr {double($dphytx_ip_TX_LINE_RATE_PER_LANE*1.10)}]
+  set dphytx_ip_TX_LINE_RATE_PER_LANE_NEXUS_MAX     [expr {double($dphytx_ip_GEAR*200.0)}] 
+  set dphytx_ip_TX_LINE_RATE_PER_LANE_AVANT_MAX     [expr {double($dphytx_ip_GEAR*225.023)}] 
+  if {$dphytx_ip_FAMILY != "LAV-AT" && $dphytx_ip_TX_LINE_RATE_PER_LANE_MAR > $dphytx_ip_TX_LINE_RATE_PER_LANE_NEXUS_MAX} {
+    set dphytx_ip_TX_LINE_RATE_PER_LANE_MAR         [expr {double($dphytx_ip_GEAR*200.0)}]   
+  } elseif {$dphytx_ip_FAMILY == "LAV-AT" && $dphytx_ip_TX_LINE_RATE_PER_LANE_MAR > $dphytx_ip_TX_LINE_RATE_PER_LANE_AVANT_MAX} {
+    set dphytx_ip_TX_LINE_RATE_PER_LANE_MAR         [expr {double($dphytx_ip_GEAR*225.023)}]   
+  } 
+  
+#-- No IP Related Parameters
+#   You must manually constrain this based on actual usage.
+#   Sample is currently set to REF_CLOCK_FREQ frequency. 
+  set dphytx_ip_LMMI_CLK_PERIOD  [expr {double(round(1000000/$dphytx_ip_LMMI_CLOCK_FREQ_MAR))/1000}]
+
+#-- With IP-Related Parameters
+  set dphytx_ip_REF_CLOCK_PERIOD [expr {double(round(1000000/$dphytx_ip_REF_CLOCK_FREQ_MAR))/1000}]
+  set dphytx_ip_DPHY_PERIOD      [expr {double(round(2000000/$dphytx_ip_TX_LINE_RATE_PER_LANE_MAR))/1000}] 
+  set dphytx_ip_BYTE_PERIOD      [expr {double(round(1000000/$dphytx_ip_BYTE_CLK_FREQ_MAR))/1000}] 
+  set dphytx_ip_EXT_PLL_PERIOD   [expr {double(round(1000000/$dphytx_ip_TX_LINE_RATE_PER_LANE_MAR))/1000}] 
+
+
+
+
+#-------------------------------------------------------------------------------
+# SECTION 2: EVALUATION
+#------------------------------------------------------------------------------- 
+#----- VIRTUAL IOS
+#      Below ports are usually not brought as top-level ports in system-level
+#      applications and set as Virtual IOs to pass Map for evaluation purposes.
+
+if {($dphytx_ip_LMMI == "ON")} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_wdata_*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_wr_rdn_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_offset_*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_request_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_rdata_*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_ready_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_rdata_valid_o]
+}
+
+if {($dphytx_ip_AXI4 == "OFF")} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports byte_or_pkt_data_i*]
+
+  if {($dphytx_ip_CIL_BYPASS == "CIL_BYPASSED" || $dphytx_ip_PKT_FORMAT == "ON")} {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports byte_or_pkt_data_en_i*]
+  }
+} else {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_t*]
+}
+
+if {($dphytx_ip_PKT_FORMAT == "ON") && ($dphytx_ip_AXI4 == "OFF")} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports vc_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports dt_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports wc_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports reset_n_i]
+}
+
+
+if {($dphytx_ip_ECLK_SCLK_ENABLE == "ON")} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports ddr_reset_o]
+}
+
+if {($dphytx_ip_CIL_BYPASS == "CIL_ENABLED")} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports cil_data_lane_ss_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports cil_hs_tx_ready_o*]
+}
+
+ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports d_hs_rdy_o]
+ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports c2d_ready_o]
+
+if {($dphytx_ip_DPHY_IP == "LATTICE") && ($dphytx_ip_PLL_MODE == "EXTERNAL")} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pll_clkos_i]
+}
+
+if {($dphytx_ip_DPHY_IP == "MIXEL" && $dphytx_ip_PLL_MODE == "EXTERNAL") || \
+    ($dphytx_ip_DPHY_IP == "LATTICE" && $dphytx_ip_ECLK_SCLK_ENABLE == "ON")} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pll_clkop_i]
+}
+
+if {$dphytx_ip_LMMI == "ON"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_clk_i]
+}
+
+
+#----- 
+
+
+#----- CLOCKS
+#      Clocks defined in this sample PDC are for evaluation purposes and only 
+#      serves as guidance. You must define all the clocks in the top-level PDC.
+#      Constraints will depend on how you generated the clocks. 
+
+#-- PLL clocks
+#   Constraints should be defined from the pins of the PLL instance.
+#   Below is for evaluation purposes only.
+
+if {($dphytx_ip_DPHY_IP == "LATTICE") && ($dphytx_ip_PLL_MODE == "EXTERNAL")} {
+  create_clock -name {pll_clkos_i} -period $dphytx_ip_DPHY_PERIOD [get_ports pll_clkos_i ]
+}
+if {($dphytx_ip_DPHY_IP == "MIXEL" && $dphytx_ip_PLL_MODE == "EXTERNAL") || \
+    ($dphytx_ip_DPHY_IP == "LATTICE" && $dphytx_ip_ECLK_SCLK_ENABLE == "ON")} {
+  create_clock -name {pll_clkop_i} -period $dphytx_ip_DPHY_PERIOD [get_ports pll_clkop_i ]
+}
+
+
+#-- ECLK Synchronizer and Divider
+#   These clocks shoould be constrained together with the primary DPHY source.
+#   Below is for evaluation purposes only.
+if {($dphytx_ip_DPHY_IP == "LATTICE") && $dphytx_ip_ECLK_SCLK_ENABLE == "OFF"} {
+  create_clock -name {eclk_syncclk_i} -period $dphytx_ip_DPHY_PERIOD [get_ports eclk_syncclk_i ]
+  create_clock -name {byte_clk} -period $dphytx_ip_BYTE_PERIOD [get_ports byte_clk_i ]
+}
+
+
+#-- Reference clock
+if {!($dphytx_ip_DPHY_IP == "LATTICE" && $dphytx_ip_ECLK_SCLK_ENABLE == "OFF")} {
+  create_clock -name {ref_clk_i} -period $dphytx_ip_REF_CLOCK_PERIOD [get_ports ref_clk_i ]
+}
+
+#-- LMMI Clock
+if {$dphytx_ip_LMMI == "ON"} {
+  create_clock -name {lmmi_clk_i} -period $dphytx_ip_LMMI_CLK_PERIOD [get_ports lmmi_clk_i]
+}
+
+
+#-- Generated CLock
+#   Necessary for hard DPHY with external clock
+# create_clock -name {pll_clkop_i} -period $dphytx_ip_DPHY_PERIOD [get_pins -hierarchical {lscc_dphy_tx_inst/u_lscc_dphy_tx_core/u_mipi_wrapper_tx/MIXEL_HARD_IP.CIL_BYPASSED_DPHY.u_DPHY_NO_CIL_tx.DPHY_inst/BITCKEXT}]
+# create_generated_clock -name {byte_clk_o} -source [get_pins -hierarchical {lscc_dphy_tx_inst/u_lscc_dphy_tx_core/u_mipi_wrapper_tx/MIXEL_HARD_IP.CIL_BYPASSED_DPHY.u_DPHY_NO_CIL_tx.DPHY_inst/BITCKEXT}] -divide_by 1 \
+#          [get_pins -hierarchical {lscc_dphy_tx_inst/u_lscc_dphy_tx_core/u_mipi_wrapper_tx/MIXEL_HARD_IP.CIL_BYPASSED_DPHY.u_DPHY_NO_CIL_tx.DPHY_inst/UTWDCKHS }] 
+
+#-- Clock Considerations
+#   LMMI and byte clock relationship is treated as asynchronous by the IP. 
+#   You can set clock groups constraint if they are also treated as 
+#   asynchronous outside the IP.
+#   Sample constraint: 
+# if {$dphytx_ip_LMMI == "ON"} {
+#   set_clock_groups -group [get_clocks lmmi_clk_i ]  \
+#                    -group [get_clocks byte_clk] \
+#                    -asynchronous
+# }
+
+#   You can also set reference clock and byte clock relationship if 
+#   if they are asynchronous : 
+#   Sample constraint: 
+# set_clock_groups -asynchronous -group [get_clocks ref_clk_i]  \
+#                                 -group [get_clocks clk_byte]
+# 
+#   Sample constraint if byteclock frequency is a multiple of the refclk :
+# set_multicycle_path -setup -rise_from [get_clocks clk_byte] -rise_to [get_clocks ref_clk_i] 2
+# set_multicycle_path -hold  -rise_from [get_clocks clk_byte] -rise_to [get_clocks ref_clk_i] 1
+
+#----- 

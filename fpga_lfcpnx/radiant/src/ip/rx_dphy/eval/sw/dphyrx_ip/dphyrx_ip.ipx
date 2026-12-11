@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="ap6a00b" date="2026 05 18 16:50:28" device="LAV-AT-E70" device_int="ap6a400ce" display_module="CSI-2/DSI D-PHY Receiver" display_vendor="latticesemi.com" family="LAV-AT" gen_platform="Radiant" gen_platform_version="2026.1.t.141.0" generator="ipgen" library="ip" module="dphy_rx" name="dphyrx_ip" operation="Commercial" package="LFG1156" package_int="LFG1156" partnumber="LAV-AT-E70-3LFG1156C" source_format="Verilog" speed="3" speed_int="3" vendor="latticesemi.com" version="2.2.0">
+ <Package>
+  <File modified="2026 05 18 16:50:27" name="rtl/dphyrx_ip_bb.sv" type="black_box_verilog"/>
+  <File modified="2026 05 18 16:50:27" name="dphyrx_ip.cfg" type="cfg"/>
+  <File modified="2026 05 18 16:50:28" name="rtl/dphyrx_ip.sv" type="top_level_system_verilog"/>
+  <File modified="2026 05 18 16:50:28" name="constraints/constraint.sdc" stage="lse:all,synplify:all" type="tcl_constraints"/>
+  <File modified="2026 05 18 16:50:28" name="constraints/dphyrx_ip.ldc" type="timing_constraints"/>
+  <File modified="2026 05 18 16:50:28" name="eval/dut_params.v" type="dependency_file"/>
+  <File modified="2026 05 18 16:50:28" name="eval/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 05 18 16:50:28" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 05 18 16:50:28" name="design.xml" type="IP-XACT_design"/>
+  <File modified="2026 05 18 08:50:28" name="eval/constraint_eval.pdc" type="eval"/>
+  <File modified="2026 05 18 08:50:28" name="eval/eval_top.sv" type="eval"/>
+  <File modified="2026 05 18 08:50:28" name="eval/eval_top_inst.v" type="eval_verilog"/>
+ </Package>
+</RadiantModule>

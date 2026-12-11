@@ -1,0 +1,50 @@
+set RX_CLK_MODE "HS_ONLY"
+set SYNCCLK_MHZ 75
+set BYTECLK_MHZ 25
+set SYNC_CLK_MHZ 20
+set LVDS_ECLK_MHZ 100
+set DPHY_CLK_FREQ_Mbps 200
+set PIXCLK_MHZ 28.571
+set REFCLK_MHZ 20   
+set SYN_TOOL "SYN"
+#set SYN_TOOL "LSE"
+set SYNCCLK_PERIOD_NS [expr {double(round(1000000/$SYNCCLK_MHZ))/1000}]
+set SYNC_CLK_PERIOD_NS [expr {double(round(1000000/$SYNC_CLK_MHZ))/1000}]
+set LVDS_ECLK_PERIOD_NS [expr {double(round(1000000/$LVDS_ECLK_MHZ))/1000}]
+set BYTE_CLK_PERIOD_NS [expr {double(round(1000000/$BYTECLK_MHZ))/1000}]
+set DPHY_CLK_PERIOD_NS [expr {double(round(1000000/$DPHY_CLK_FREQ_Mbps))/1000}]
+set PIX_CLK_PERIOD_NS  [expr {double(round(1000000/$PIXCLK_MHZ))/1000}]
+set REF_CLK_PERIOD_NS  [expr {double(round(1000000/$REFCLK_MHZ))/1000}]
+
+create_clock -name {sync_clk} -period $SYNCCLK_PERIOD_NS [get_nets sync_clk] 
+
+if {$RX_CLK_MODE=="HS_LP"} { 
+create_clock -name {ref_clk_i} -period $REF_CLK_PERIOD_NS [get_ports ref_clk_i] 
+
+}
+if {$SYN_TOOL=="LSE"} { 
+create_clock -name {eclk_i} -period $LVDS_ECLK_PERIOD_NS [get_nets tx_eclk]
+create_clock -name {clk_byte_fr_i} -period $BYTE_CLK_PERIOD_NS [get_nets rx_clk_byte_fr] 
+}
+if {$SYN_TOOL=="SYN"} { 
+create_clock -name {eclk_i} -period $LVDS_ECLK_PERIOD_NS [get_nets pll_eclk]
+create_clock -name {clk_byte_fr_i} -period $BYTE_CLK_PERIOD_NS [get_nets rx_clk_byte_hs] 
+}
+
+#create_clock -name {clk_p_i} -period $DPHY_CLK_PERIOD_NS [get_ports rx_clk_p_i]
+#create_clock -name {clk_n_i} -period $DPHY_CLK_PERIOD_NS [get_ports rx_clk_n_i]
+create_clock -name {clk_pixel_i} -period $PIX_CLK_PERIOD_NS [get_nets clk_pixel]
+
+
+if {$SYN_TOOL=="LSE" & $RX_CLK_MODE=="HS_LP"} {set_clock_groups -group [get_clocks clk_byte_fr_i] -group [get_clocks clk_pixel_i] -group [get_clocks eclk_i] -group [get_clocks ref_clk_i]  -group [get_clocks sync_clk] -asynchronous
+}
+if {$SYN_TOOL=="LSE" & $RX_CLK_MODE=="HS_ONLY"} { 
+set_clock_groups -group [get_clocks clk_byte_fr_i] -group [get_clocks clk_pixel_i] -group [get_clocks eclk_i] -group [get_clocks sync_clk] -asynchronous
+}
+
+if {$SYN_TOOL=="SYN" & $RX_CLK_MODE=="HS_LP"} {set_clock_groups -group [get_clocks clk_byte_fr_i] -group [get_clocks clk_pixel_i] -group [get_clocks eclk_i] -group [get_clocks ref_clk_i]  -group [get_clocks sync_clk] -asynchronous
+}
+if {$SYN_TOOL=="SYN" & $RX_CLK_MODE=="HS_ONLY"} { 
+set_clock_groups -group [get_clocks clk_byte_fr_i] -group [get_clocks clk_pixel_i] -group [get_clocks eclk_i] -group [get_clocks sync_clk] -asynchronous
+}
+

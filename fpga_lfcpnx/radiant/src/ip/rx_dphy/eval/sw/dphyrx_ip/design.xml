@@ -1,0 +1,1289 @@
+<?xml version="1.0" ?>
+<ipxact:design xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:lattice="http://www.latticesemi.com/lattice" xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip">
+    <ipxact:vendor>latticesemi.com</ipxact:vendor>
+    <ipxact:library>ip</ipxact:library>
+    <ipxact:name>dphyrx_ip</ipxact:name>
+    <ipxact:version>2.2.0</ipxact:version>
+    <ipxact:componentInstances>
+        <ipxact:componentInstance>
+            <ipxact:instanceName>lscc_dphy_rx_inst</ipxact:instanceName>
+            <ipxact:componentRef library="ip" name="dphy_rx" vendor="latticesemi.com" version="2.2.0">
+                <ipxact:configurableElementValues>
+                    <ipxact:configurableElementValue referenceId="FAMILY">LAV-AT</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DEVICE">LAV-AT-E70</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="PACKAGE">LFG1156</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPEED">3</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="OPCON">Commercial</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SIM_MODE">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DUT_INST_NAME">u_dphyrx_ip</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_TYPE">CSI2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DPHY_RX_IP">LATTICE</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DATA_R_WIDTH">32</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="NUM_RX_LANE">4</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_GEAR_INPUT">8</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_GEAR">8</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DESKEW_INPUT">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DESKEW_EN">DISABLED</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_LINE_RATE">800.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DPHY_CLK_FREQ">400.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="BYTECLK_MHZ">100</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="BYTECLK_MHZ_FLOAT">100.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_LP_M_FACTOR">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_LP_D_FACTOR">40</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_CLK_MODE">HS_ONLY</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SYNCCLK_MHZ">100.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="HSEL">DISABLED</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DYN_DEL_TH">1000</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DYN_DEL_EN">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DDRDLL_EN">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DDRDLL_SHARE">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DYN_SEQ_ON">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TEST_PATTERN">0b10000000001000000000000000000000</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="CIL_BYPASS">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="LANE_ALIGN">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="PARSER">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="AXI4">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="LMMI">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="CSRCMD_IMPL">SYNC</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="MISC_ON">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="CRC_CHECK_IN">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="CRC_CHECK_MODE">Dynamic</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="CRC_CHECK">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DYNAMIC_RECONFIG">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="REF_DT_STRING">custom</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="REF_DT">6'h30</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="VCX_ON">OFF</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="BACK2BACK">OFF</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DROP_NULL">OFF</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DATA_SETTLE_CYC_EN">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DATA_SETTLE_CYC">9</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="T_DATA_SETTLE_EN">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="T_DATA_SETTLE_INT">11</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="T_DATA_SETTLE">0b001011</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="T_CLK_SETTLE_EN">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="T_CLK_SETTLE_INT">15</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="T_CLK_SETTLE">0b001111</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DYN_DATSETTLE">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FIFO_DEPTH">4</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FIFO_TYPE">HARD_IP</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_FIFO">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_FIFO_TYPE">PINGPONG</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_FIFO_IMPL_INPUT">EBR</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_FIFO_IMPL">EBR</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_FIFO_DEPTH">512</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="NUM_QUE_ENT">4</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_FIFO_PKT_DLY">8</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DYN_RXFIFO_PKTDLY">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_FIFO_CTR_WIDTH">3</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FR_FIFO_CLKMODE">DC</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FIFO_IF">ALIGNED</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RX_FIFO_MISC">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DELAYB_DELMODE">ECLK_CENTERED</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DELAYB_COARSEDEL">0NS</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DELAYB_DELVAL_IN">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DELAYB_DELVAL">50</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="CTRL_DYNDEL">False</ipxact:configurableElementValue>
+                </ipxact:configurableElementValues>
+            </ipxact:componentRef>
+        </ipxact:componentInstance>
+    </ipxact:componentInstances>
+    <ipxact:adHocConnections>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lmmi_clk_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lmmi_clk_i"/>
+                <ipxact:externalPortReference portRef="lmmi_clk_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lmmi_resetn_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lmmi_resetn_i"/>
+                <ipxact:externalPortReference portRef="lmmi_resetn_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lmmi_wdata_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lmmi_wdata_i"/>
+                <ipxact:externalPortReference portRef="lmmi_wdata_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lmmi_rdata_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lmmi_rdata_o"/>
+                <ipxact:externalPortReference portRef="lmmi_rdata_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lmmi_rdata_valid_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lmmi_rdata_valid_o"/>
+                <ipxact:externalPortReference portRef="lmmi_rdata_valid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lmmi_wr_rdn_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lmmi_wr_rdn_i"/>
+                <ipxact:externalPortReference portRef="lmmi_wr_rdn_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lmmi_offset_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lmmi_offset_i"/>
+                <ipxact:externalPortReference portRef="lmmi_offset_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lmmi_request_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lmmi_request_i"/>
+                <ipxact:externalPortReference portRef="lmmi_request_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lmmi_ready_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lmmi_ready_o"/>
+                <ipxact:externalPortReference portRef="lmmi_ready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxcsr_vcx_on_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxcsr_vcx_on_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxcsr_dropnull_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxcsr_dropnull_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxcsr_actvln_i</ipxact:name>
+            <ipxact:tiedValue>2'b00</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxcsr_actvln_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxcsr_datawidth_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxcsr_datawidth_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxcsr_datsettlecyc_i</ipxact:name>
+            <ipxact:tiedValue>8'd9</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxcsr_datsettlecyc_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxcsr_rxfifo_pktdly_i</ipxact:name>
+            <ipxact:tiedValue>16'd8</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxcsr_rxfifo_pktdly_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.axis_tvalid_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="axis_tvalid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.axis_tdata_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="axis_tdata_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.axis_tready_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="axis_tready_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.pll_lock_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="pll_lock_i"/>
+                <ipxact:externalPortReference portRef="pll_lock_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.sync_clk_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="sync_clk_i"/>
+                <ipxact:externalPortReference portRef="sync_clk_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.sync_rst_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="sync_rst_i"/>
+                <ipxact:externalPortReference portRef="sync_rst_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ready_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ready_o"/>
+                <ipxact:externalPortReference portRef="ready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.clk_byte_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="clk_byte_o"/>
+                <ipxact:externalPortReference portRef="clk_byte_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.clk_byte_hs_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="clk_byte_hs_o"/>
+                <ipxact:externalPortReference portRef="clk_byte_hs_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.clk_lp_ctrl_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="clk_lp_ctrl_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.clk_byte_fr_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="clk_byte_fr_i"/>
+                <ipxact:externalPortReference portRef="clk_byte_fr_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.reset_n_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="reset_n_i"/>
+                <ipxact:externalPortReference portRef="reset_n_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.reset_lp_n_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="reset_lp_n_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.reset_byte_fr_n_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="reset_byte_fr_n_i"/>
+                <ipxact:externalPortReference portRef="reset_byte_fr_n_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.clk_p_io</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="clk_p_io"/>
+                <ipxact:externalPortReference portRef="clk_p_io"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.clk_n_io</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="clk_n_io"/>
+                <ipxact:externalPortReference portRef="clk_n_io"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.d_p_io</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="d_p_io"/>
+                <ipxact:externalPortReference portRef="d_p_io">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>3</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.d_n_io</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="d_n_io"/>
+                <ipxact:externalPortReference portRef="d_n_io">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>3</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp_d_rx_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp_d_rx_p_o"/>
+                <ipxact:externalPortReference portRef="lp_d_rx_p_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>3</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp_d_rx_n_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp_d_rx_n_o"/>
+                <ipxact:externalPortReference portRef="lp_d_rx_n_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>3</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.bd_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="bd_o"/>
+                <ipxact:externalPortReference portRef="bd_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>31</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.cd_clk_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="cd_clk_o"/>
+                <ipxact:externalPortReference portRef="cd_clk_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.cd_d0_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="cd_d0_o"/>
+                <ipxact:externalPortReference portRef="cd_d0_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.hs_d_en_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="hs_d_en_o"/>
+                <ipxact:externalPortReference portRef="hs_d_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.hs_sync_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="hs_sync_o"/>
+                <ipxact:externalPortReference portRef="hs_sync_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp_hs_state_clk_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp_hs_state_clk_o"/>
+                <ipxact:externalPortReference portRef="lp_hs_state_clk_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp_hs_state_d_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp_hs_state_d_o"/>
+                <ipxact:externalPortReference portRef="lp_hs_state_d_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.term_clk_en_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="term_clk_en_o"/>
+                <ipxact:externalPortReference portRef="term_clk_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.term_d_en_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="term_d_en_o"/>
+                <ipxact:externalPortReference portRef="term_d_en_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>3</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.payload_en_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="payload_en_o"/>
+                <ipxact:externalPortReference portRef="payload_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.payload_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="payload_o"/>
+                <ipxact:externalPortReference portRef="payload_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>31</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.dt_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="dt_o"/>
+                <ipxact:externalPortReference portRef="dt_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>5</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.vc_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="vc_o"/>
+                <ipxact:externalPortReference portRef="vc_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.vcx_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="vcx_o"/>
+                <ipxact:externalPortReference portRef="vcx_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.wc_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="wc_o"/>
+                <ipxact:externalPortReference portRef="wc_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>15</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ecc_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ecc_o"/>
+                <ipxact:externalPortReference portRef="ecc_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>5</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.payload_bytevld_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="payload_bytevld_o"/>
+                <ipxact:externalPortReference portRef="payload_bytevld_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.payload_crc_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="payload_crc_o"/>
+                <ipxact:externalPortReference portRef="payload_crc_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>15</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.payload_crcvld_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="payload_crcvld_o"/>
+                <ipxact:externalPortReference portRef="payload_crcvld_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.crc_check_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="crc_check_o"/>
+                <ipxact:externalPortReference portRef="crc_check_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.crc_error_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="crc_error_o"/>
+                <ipxact:externalPortReference portRef="crc_error_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ecc_check_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ecc_check_o"/>
+                <ipxact:externalPortReference portRef="ecc_check_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ecc_byte_error_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ecc_byte_error_o"/>
+                <ipxact:externalPortReference portRef="ecc_byte_error_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ecc_1bit_error_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ecc_1bit_error_o"/>
+                <ipxact:externalPortReference portRef="ecc_1bit_error_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ecc_2bit_error_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ecc_2bit_error_o"/>
+                <ipxact:externalPortReference portRef="ecc_2bit_error_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.dphy_rxdatawidth_hs_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="dphy_rxdatawidth_hs_o"/>
+                <ipxact:externalPortReference portRef="dphy_rxdatawidth_hs_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.dphy_cfg_num_lanes_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="dphy_cfg_num_lanes_o"/>
+                <ipxact:externalPortReference portRef="dphy_cfg_num_lanes_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.dt2_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="dt2_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.vc2_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="vc2_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.wc2_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="wc2_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ecc2_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ecc2_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.bd0_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="bd0_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.bd1_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="bd1_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.bd2_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="bd2_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.bd3_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="bd3_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.capture_en_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="capture_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ref_dt_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ref_dt_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.tx_rdy_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="tx_rdy_i"/>
+                <ipxact:externalPortReference portRef="tx_rdy_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp_d0_tx_en_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp_d0_tx_en_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp_d0_tx_p_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp_d0_tx_p_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp_d0_tx_n_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp_d0_tx_n_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.pd_dphy_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="pd_dphy_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.sp_en_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="sp_en_o"/>
+                <ipxact:externalPortReference portRef="sp_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp_en_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp_en_o"/>
+                <ipxact:externalPortReference portRef="lp_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp_av_en_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp_av_en_o"/>
+                <ipxact:externalPortReference portRef="lp_av_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.sp2_en_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="sp2_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp2_en_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp2_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lp2_av_en_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lp2_av_en_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.hs_en0_settle_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="hs_en0_settle_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxdatsyncfr_state_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxdatsyncfr_state_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxemptyfr0_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxemptyfr0_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxemptyfr1_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxemptyfr1_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxfullfr0_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxfullfr0_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxfullfr1_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxfullfr1_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxque_curstate_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxque_curstate_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxque_empty_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxque_empty_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.rxque_full_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="rxque_full_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.fifo_dly_err_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="fifo_dly_err_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.fifo_undflw_err_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="fifo_undflw_err_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.fifo_ovflw_err_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="fifo_ovflw_err_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.skewcal_det_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="skewcal_det_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.skewcal_done_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="skewcal_done_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.err_syncdet_soft_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="err_syncdet_soft_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.edgemon_done_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="edgemon_done_o"/>
+                <ipxact:externalPortReference portRef="edgemon_done_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.dll_freeze_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="dll_freeze_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.dll_code_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="dll_code_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.dll_lock_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="dll_lock_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.dll_code_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="dll_code_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.dll_lock_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="dll_lock_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.err_ctrl_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="err_ctrl_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.err_esc_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="err_esc_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.err_soths_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="err_soths_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.err_syncesc_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="err_syncesc_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.err_sotsynchs_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="err_sotsynchs_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.lane0_stop_state</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="lane0_stop_state"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ude5d0rn</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ude5d0rn"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ude6d1rn</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ude6d1rn"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.ude7d2rn</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="ude7d2rn"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u1tde0d3</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u1tde0d3"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.uctxupsc</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="uctxupsc"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.utxskd0n</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="utxskd0n"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u1txsk</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u1txsk"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u2txskc</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u2txskc"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u3txskc</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u3txskc"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.utxrd0en</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="utxrd0en"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u1txreq</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u1txreq"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u2txreq</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u2txreq"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u3txreq</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u3txreq"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u2tde4ck</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u2tde4ck"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u2tde5d0</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u2tde5d0"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u2tde6d1</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u2tde6d1"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u2tde7d2</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u2tde7d2"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u3tde0d3</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u3tde0d3"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u1re0d</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u1re0d"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u1re1cn</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u1re1cn"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.urxvdhs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="urxvdhs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u1rxvdhs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u1rxvdhs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u2rxvdhs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u2rxvdhs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u3rxvdhs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u3rxvdhs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.urxdhs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="urxdhs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u1rxdhs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u1rxdhs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u2rxdhs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u2rxdhs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u3rxdhs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u3rxdhs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.urxshs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="urxshs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u1rxshs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u1rxshs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u2rxshs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u2rxshs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.u3rxshs</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="u3rxshs"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.fifo_full_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="fifo_full_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.fifo_empty_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="fifo_empty_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.vcx2_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="vcx2_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.data_loadn_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="data_loadn_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.data_move_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="data_move_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.data_dir_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="data_dir_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.data_coarsedly_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="data_coarsedly_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>dphyrx_ip.data_cflag_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="dphyrx_ip" portRef="data_cflag_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+    </ipxact:adHocConnections>
+</ipxact:design>

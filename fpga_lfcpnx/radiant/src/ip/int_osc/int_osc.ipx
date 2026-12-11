@@ -1,0 +1,16 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="jd5d00" date="2026 07 12 19:46:01" device="LFCPNX-100" device_int="jd5d80" display_module="OSC" display_vendor="latticesemi.com" family="LFCPNX" gen_platform="Radiant" gen_platform_version="2026.1.0.37.0" generator="ipgen" library="module" module="osc" name="int_osc" operation="Industrial" package="LFG672" package_int="LFG672" partnumber="LFCPNX-100-7LFG672I" source_format="Verilog" speed="7_High-Performance_1.0V" speed_int="10" vendor="latticesemi.com" version="1.4.0">
+ <Package>
+  <File modified="2026 07 12 19:46:01" name="rtl/int_osc_bb.v" type="black_box_verilog"/>
+  <File modified="2026 07 12 19:46:01" name="int_osc.cfg" type="cfg"/>
+  <File modified="2026 07 12 19:46:01" name="misc/int_osc_tmpl.v" type="template_verilog"/>
+  <File modified="2026 07 12 19:46:01" name="misc/int_osc_tmpl.vhd" type="template_vhdl"/>
+  <File modified="2026 07 12 19:46:01" name="rtl/int_osc.v" type="top_level_verilog"/>
+  <File modified="2026 07 12 19:46:01" name="constraints/int_osc.ldc" type="timing_constraints"/>
+  <File modified="2026 07 12 19:46:01" name="testbench/dut_params.v" type="dependency_file"/>
+  <File modified="2026 07 12 19:46:01" name="testbench/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 07 12 19:46:01" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 07 12 19:46:01" name="design.xml" type="IP-XACT_design"/>
+  <File modified="2023 09 19 23:00:13" name="testbench/tb_top.v" type="testbench_verilog"/>
+ </Package>
+</RadiantModule>

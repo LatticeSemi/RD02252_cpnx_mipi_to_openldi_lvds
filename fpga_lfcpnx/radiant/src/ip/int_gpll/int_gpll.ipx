@@ -1,0 +1,16 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="jd5d00" date="2026 07 12 19:46:00" device="LFCPNX-100" device_int="jd5d80" display_module="PLL" display_vendor="latticesemi.com" family="LFCPNX" gen_platform="Radiant" gen_platform_version="2026.1.0.37.0" generator="ipgen" library="module" module="pll" name="int_gpll" operation="Industrial" package="LFG672" package_int="LFG672" partnumber="LFCPNX-100-7LFG672I" source_format="Verilog" speed="7_High-Performance_1.0V" speed_int="10" vendor="latticesemi.com" version="1.9.1">
+ <Package>
+  <File modified="2026 07 12 19:46:00" name="rtl/int_gpll_bb.v" type="black_box_verilog"/>
+  <File modified="2026 07 12 19:46:00" name="int_gpll.cfg" type="cfg"/>
+  <File modified="2026 07 12 19:46:00" name="misc/int_gpll_tmpl.v" type="template_verilog"/>
+  <File modified="2026 07 12 19:46:00" name="misc/int_gpll_tmpl.vhd" type="template_vhdl"/>
+  <File modified="2026 07 12 19:46:00" name="rtl/int_gpll.v" type="top_level_verilog"/>
+  <File modified="2026 07 12 19:46:00" name="constraints/int_gpll.ldc" type="timing_constraints"/>
+  <File modified="2026 07 12 19:46:00" name="testbench/dut_params.v" type="dependency_file"/>
+  <File modified="2026 07 12 19:46:00" name="testbench/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 07 12 19:46:00" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 07 12 19:46:00" name="design.xml" type="IP-XACT_design"/>
+  <File modified="2024 04 16 04:53:01" name="testbench/tb_top.v" type="testbench_verilog"/>
+ </Package>
+</RadiantModule>

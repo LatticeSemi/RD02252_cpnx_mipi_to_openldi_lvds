@@ -1,0 +1,427 @@
+<?xml version="1.0" ?>
+<ipxact:design xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:lattice="http://www.latticesemi.com/lattice" xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip">
+    <ipxact:vendor>latticesemi.com</ipxact:vendor>
+    <ipxact:library>ip</ipxact:library>
+    <ipxact:name>tx_lvds</ipxact:name>
+    <ipxact:version>1.9.0</ipxact:version>
+    <ipxact:componentInstances>
+        <ipxact:componentInstance>
+            <ipxact:instanceName>lscc_fpd_link_tx_inst</ipxact:instanceName>
+            <ipxact:componentRef library="ip" name="fpdlink_tx" vendor="latticesemi.com" version="1.9.0">
+                <ipxact:configurableElementValues>
+                    <ipxact:configurableElementValue referenceId="FAMILY">LFCPNX</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DEVICE">LFCPNX-100</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DATA_TYPE">RGB888</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="NUM_PIX_TOTAL">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="AXI4S">OFF</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="AXI4_TDATA_WIDTH">48</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="CPP">3</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="BPC">8</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="BPP">24</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TD_WD_IN">48</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="NUM_TX_CH">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TX_IF">LVDS</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FORMAT">VESA</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="NUM_TX_LANE">4</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TX_GEAR">7</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TX_BW">1600</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TX_LINE_RATE">200.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="PXL_CLK_MHZ">28.571428571428573</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="PXL_CLK_PRD">35.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="LVDS_CLK_MHZ">28.571428571428573</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="LVDS_ECLK_MHZ">100.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="LVDS_ECLK_PRD">10.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SYNC_CLK_MHZ">20.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SYNC_CLK_PRD">50.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="AXI4L">OFF</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="MISC_ON">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DEBUG_ON">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="PXL_WIDTH">24</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TEST_DATA_IN">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TEST_DATA">24'h0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="ACT_WIDTH">1920</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="ACT_HEIGHT">1080</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="H_FPORCH">88</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="H_SYNCWD">44</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="H_BPORCH">148</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="V_FPORCH">4</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="V_SYNCWD">5</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="V_BPORCH">36</ipxact:configurableElementValue>
+                </ipxact:configurableElementValues>
+            </ipxact:componentRef>
+        </ipxact:componentInstance>
+    </ipxact:componentInstances>
+    <ipxact:adHocConnections>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.tstmode_en_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="tstmode_en_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.rdy_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="rdy_o"/>
+                <ipxact:externalPortReference portRef="rdy_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.rst_n_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="rst_n_i"/>
+                <ipxact:externalPortReference portRef="rst_n_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.sync_clk_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="sync_clk_i"/>
+                <ipxact:externalPortReference portRef="sync_clk_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.eclk_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="eclk_i"/>
+                <ipxact:externalPortReference portRef="eclk_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.pix_data0_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="pix_data0_i"/>
+                <ipxact:externalPortReference portRef="pix_data0_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>23</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.pix_data1_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="pix_data1_i"/>
+                <ipxact:externalPortReference portRef="pix_data1_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>23</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.pix_data2_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="pix_data2_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.pix_data3_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="pix_data3_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.de_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="de_i"/>
+                <ipxact:externalPortReference portRef="de_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.hsync_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="hsync_i"/>
+                <ipxact:externalPortReference portRef="hsync_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.vsync_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="vsync_i"/>
+                <ipxact:externalPortReference portRef="vsync_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axis_tdata_i</ipxact:name>
+            <ipxact:tiedValue>1'b1</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axis_tdata_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axis_tvalid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axis_tvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axis_tuser_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axis_tuser_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axis_tready_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axis_tready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axis_vid_tdata_i</ipxact:name>
+            <ipxact:tiedValue>1'b1</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axis_vid_tdata_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axis_vid_tvalid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axis_vid_tvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axis_vid_tuser_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axis_vid_tuser_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axis_vid_tlast_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axis_vid_tlast_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axis_vid_tready_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axis_vid_tready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axil_clk_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axil_clk_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.axil_rst_n_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="axil_rst_n_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_awvalid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_awvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_awaddr_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_awaddr_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_wvalid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_wvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_wdata_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_wdata_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_wstrb_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_wstrb_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_bready_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_bready_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_arvalid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_arvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_araddr_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_araddr_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_rready_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_rready_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_awready_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_awready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_wready_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_wready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_bvalid_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_bvalid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_bresp_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_bresp_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_arready_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_arready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_rvalid_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_rvalid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_rdata_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_rdata_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.s_axil_rresp_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="s_axil_rresp_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.clk_ch0_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="clk_ch0_p_o"/>
+                <ipxact:externalPortReference portRef="clk_ch0_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.d0_ch0_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="d0_ch0_p_o"/>
+                <ipxact:externalPortReference portRef="d0_ch0_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.d1_ch0_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="d1_ch0_p_o"/>
+                <ipxact:externalPortReference portRef="d1_ch0_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.d2_ch0_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="d2_ch0_p_o"/>
+                <ipxact:externalPortReference portRef="d2_ch0_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.d3_ch0_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="d3_ch0_p_o"/>
+                <ipxact:externalPortReference portRef="d3_ch0_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.clk_ch1_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="clk_ch1_p_o"/>
+                <ipxact:externalPortReference portRef="clk_ch1_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.d0_ch1_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="d0_ch1_p_o"/>
+                <ipxact:externalPortReference portRef="d0_ch1_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.d1_ch1_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="d1_ch1_p_o"/>
+                <ipxact:externalPortReference portRef="d1_ch1_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.d2_ch1_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="d2_ch1_p_o"/>
+                <ipxact:externalPortReference portRef="d2_ch1_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.d3_ch1_p_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="d3_ch1_p_o"/>
+                <ipxact:externalPortReference portRef="d3_ch1_p_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tx_lvds.pix_clk_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tx_lvds" portRef="pix_clk_o"/>
+                <ipxact:externalPortReference portRef="pix_clk_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+    </ipxact:adHocConnections>
+</ipxact:design>

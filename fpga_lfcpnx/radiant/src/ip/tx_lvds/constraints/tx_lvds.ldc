@@ -1,0 +1,71 @@
+set device "LFCPNX-100"
+set device_int "jd5d80"
+set package "LFG672"
+set package_int "LFG672"
+set speed "7_High-Performance_1.0V"
+set speed_int "10"
+set operation "Industrial"
+set family "LFCPNX"
+set architecture "jd5d00"
+set partnumber "LFCPNX-100-7LFG672I"
+set WRAPPER_INST "lscc_fpd_link_tx_inst"
+set FAMILY "LFCPNX"
+set DEVICE "LFCPNX-100"
+set DATA_TYPE "RGB888"
+set NUM_PIX_TOTAL 2
+set AXI4S "OFF"
+set AXI4_TDATA_WIDTH 48
+set CPP 3
+set BPC 8
+set BPP 24
+set TD_WD_IN 48
+set NUM_TX_CH 2
+set FORMAT "VESA"
+set NUM_TX_LANE 4
+set TX_GEAR 7
+set TX_LINE_RATE 200.000000
+set PXL_CLK_MHZ 28.571429
+set PXL_CLK_PRD 35.000000
+set LVDS_CLK_MHZ 28.571429
+set LVDS_ECLK_MHZ 100.000000
+set LVDS_ECLK_PRD 10.000000
+set SYNC_CLK_MHZ 20.000000
+set SYNC_CLK_PRD 50.000000
+set AXI4L "OFF"
+set MISC_ON "ON"
+set DEBUG_ON "OFF"
+set TEST_DATA "24'h0"
+set ACT_WIDTH 1920
+set ACT_HEIGHT 1080
+set H_FPORCH 88
+set H_SYNCWD 44
+set H_BPORCH 148
+set V_FPORCH 4
+set V_SYNCWD 5
+set V_BPORCH 36
+
+
+#-------------------------------------------------------------------------------
+# GENERAL NOTES
+# 
+#	A pre-synthesis constraint file in LDC format 
+#   (<ip_instance_path>/constraints/<instance_name>.ldc) that is automatically 
+#   used and propagated by the SW tool.
+#
+#   IP does not include clock-related constraints in pre-synthesis level. 
+#   You should constrain all clocks in the top-level constraint file of 
+#   the system.
+#
+#   Example evaluation post-synthesis constraint files in PDC format are 
+#   also provided under ip_instance_path>/eval/ directory. They can be used 
+#   to give you starting point for constraints of the system-level design. 
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# FALSE PATHS
+#----- 
+
+#set_false_path -to [get_pins -hierarchical rst_n_i]
+#set_false_path -to [get_pins lscc_fpd_link_tx_inst/fpd_link_tx_core_inst/lvds_clk_tree_inst/clk_inst.eclkdiv_inst/DIVRST]
+#set_false_path -through [get_pins {lscc_fpd_link_tx_inst/fpd_link_tx_core_inst/lvds_oddr_inst/genblk1.oddr71[*].oddr71_clk_inst/SCLK}]
+#set_false_path -through [get_pins {lscc_fpd_link_tx_inst/fpd_link_tx_core_inst/lvds_oddr_inst/genblk1.oddr71[*].oddr71_data[*].oddr71_data_inst/SCLK}]

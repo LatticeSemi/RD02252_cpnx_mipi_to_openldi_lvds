@@ -1,0 +1,2021 @@
+<?xml version="1.0" ?>
+<ipxact:component xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:lattice="http://www.latticesemi.com/lattice" xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip">
+    <ipxact:vendor>latticesemi.com</ipxact:vendor>
+    <ipxact:library>ip</ipxact:library>
+    <ipxact:name>dphytx_ip</ipxact:name>
+    <ipxact:version>2.4.1</ipxact:version>
+    <ipxact:busInterfaces>
+        <ipxact:busInterface>
+            <ipxact:name>LMMI_SLV</ipxact:name>
+            <ipxact:displayName>LMMI_SLV</ipxact:displayName>
+            <ipxact:description>LMMI secondary port</ipxact:description>
+            <ipxact:busType library="interface" name="lmmi" vendor="latticesemi.com" version="1.0"/>
+            <ipxact:abstractionTypes>
+                <ipxact:abstractionType>
+                    <ipxact:abstractionRef library="interface" name="lmmi_rtl" vendor="latticesemi.com" version="1.0"/>
+                    <ipxact:portMaps>
+                        <ipxact:portMap>
+                            <ipxact:logicalPort>
+                                <ipxact:name>CLK</ipxact:name>
+                            </ipxact:logicalPort>
+                            <ipxact:physicalPort>
+                                <ipxact:name>lmmi_clk_i</ipxact:name>
+                            </ipxact:physicalPort>
+                        </ipxact:portMap>
+                        <ipxact:portMap>
+                            <ipxact:logicalPort>
+                                <ipxact:name>RSTN</ipxact:name>
+                            </ipxact:logicalPort>
+                            <ipxact:physicalPort>
+                                <ipxact:name>lmmi_resetn_i</ipxact:name>
+                            </ipxact:physicalPort>
+                        </ipxact:portMap>
+                        <ipxact:portMap>
+                            <ipxact:logicalPort>
+                                <ipxact:name>REQUEST</ipxact:name>
+                            </ipxact:logicalPort>
+                            <ipxact:physicalPort>
+                                <ipxact:name>lmmi_request_i</ipxact:name>
+                            </ipxact:physicalPort>
+                        </ipxact:portMap>
+                        <ipxact:portMap>
+                            <ipxact:logicalPort>
+                                <ipxact:name>OFFSET</ipxact:name>
+                            </ipxact:logicalPort>
+                            <ipxact:physicalPort>
+                                <ipxact:name>lmmi_offset_i</ipxact:name>
+                            </ipxact:physicalPort>
+                        </ipxact:portMap>
+                        <ipxact:portMap>
+                            <ipxact:logicalPort>
+                                <ipxact:name>WRITE</ipxact:name>
+                            </ipxact:logicalPort>
+                            <ipxact:physicalPort>
+                                <ipxact:name>lmmi_wr_rdn_i</ipxact:name>
+                            </ipxact:physicalPort>
+                        </ipxact:portMap>
+                        <ipxact:portMap>
+                            <ipxact:logicalPort>
+                                <ipxact:name>WDATA</ipxact:name>
+                            </ipxact:logicalPort>
+                            <ipxact:physicalPort>
+                                <ipxact:name>lmmi_wdata_i</ipxact:name>
+                            </ipxact:physicalPort>
+                        </ipxact:portMap>
+                        <ipxact:portMap>
+                            <ipxact:logicalPort>
+                                <ipxact:name>RDATA</ipxact:name>
+                            </ipxact:logicalPort>
+                            <ipxact:physicalPort>
+                                <ipxact:name>lmmi_rdata_o</ipxact:name>
+                            </ipxact:physicalPort>
+                        </ipxact:portMap>
+                        <ipxact:portMap>
+                            <ipxact:logicalPort>
+                                <ipxact:name>RD_VALID</ipxact:name>
+                            </ipxact:logicalPort>
+                            <ipxact:physicalPort>
+                                <ipxact:name>lmmi_rdata_valid_o</ipxact:name>
+                            </ipxact:physicalPort>
+                        </ipxact:portMap>
+                        <ipxact:portMap>
+                            <ipxact:logicalPort>
+                                <ipxact:name>READY</ipxact:name>
+                            </ipxact:logicalPort>
+                            <ipxact:physicalPort>
+                                <ipxact:name>lmmi_ready_o</ipxact:name>
+                            </ipxact:physicalPort>
+                        </ipxact:portMap>
+                    </ipxact:portMaps>
+                </ipxact:abstractionType>
+            </ipxact:abstractionTypes>
+            <ipxact:slave>
+                <ipxact:memoryMapRef memoryMapRef="dphy_tx_mem_map"/>
+            </ipxact:slave>
+        </ipxact:busInterface>
+    </ipxact:busInterfaces>
+    <ipxact:memoryMaps>
+        <ipxact:memoryMap>
+            <ipxact:name>dphy_tx_mem_map</ipxact:name>
+            <ipxact:description>dphy_tx memory map information</ipxact:description>
+            <ipxact:addressBlock>
+                <ipxact:name>dphy_tx_registers</ipxact:name>
+                <ipxact:baseAddress>0</ipxact:baseAddress>
+                <ipxact:range>1024</ipxact:range>
+                <ipxact:width>8</ipxact:width>
+                <ipxact:access>read-write</ipxact:access>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG0</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG0</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 0</ipxact:description>
+                    <ipxact:addressOffset>0</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>dphy_app_mode</ipxact:name>
+                        <ipxact:displayName>dphy_app_mode</ipxact:displayName>
+                        <ipxact:description>Selects the PHY IP application.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_cfg_mode</ipxact:name>
+                        <ipxact:displayName>dphy_cfg_mode</ipxact:displayName>
+                        <ipxact:description>Selects the PHY IP configuration.</ipxact:description>
+                        <ipxact:bitOffset>1</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>1</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_pd_en</ipxact:name>
+                        <ipxact:displayName>dphy_pd_en</ipxact:displayName>
+                        <ipxact:description>Powers down inactive lanes.</ipxact:description>
+                        <ipxact:bitOffset>2</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_hsel</ipxact:name>
+                        <ipxact:displayName>dphy_hsel</ipxact:displayName>
+                        <ipxact:description>RX High-Speed Select.</ipxact:description>
+                        <ipxact:bitOffset>3</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG1</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG1</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 1</ipxact:description>
+                    <ipxact:addressOffset>1</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>dphy_rsel</ipxact:name>
+                        <ipxact:displayName>dphy_rsel</ipxact:displayName>
+                        <ipxact:description>Loop filter resistance selection.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_rxcdrp</ipxact:name>
+                        <ipxact:displayName>dphy_rxcdrp</ipxact:displayName>
+                        <ipxact:description>LP-CD threshold voltage.</ipxact:description>
+                        <ipxact:bitOffset>2</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>1</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG2</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG2</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 2</ipxact:description>
+                    <ipxact:addressOffset>2</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>dphy_rxlprp</ipxact:name>
+                        <ipxact:displayName>dphy_rxlprp</ipxact:displayName>
+                        <ipxact:description>Adjusts the threshold voltage and hysteresis of LP-RX.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>1</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>3</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_en_cil</ipxact:name>
+                        <ipxact:displayName>dphy_en_cil</ipxact:displayName>
+                        <ipxact:description>Enables or disables CIL.</ipxact:description>
+                        <ipxact:bitOffset>3</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG3</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG3</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 3</ipxact:description>
+                    <ipxact:addressOffset>3</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>dphy_def3_0_0</ipxact:name>
+                        <ipxact:displayName>dphy_def3_0_0</ipxact:displayName>
+                        <ipxact:description>These bits must be set to the indicated value when writing to this register. Otherwise, the IP may malfunction.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_lock_byp</ipxact:name>
+                        <ipxact:displayName>dphy_lock_byp</ipxact:displayName>
+                        <ipxact:description>When clock lane exits from ULPS, this input determines if the PLL LOCK signal is used to gate the TxWordClkHS.</ipxact:description>
+                        <ipxact:bitOffset>1</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>pllclkbypass</ipxact:name>
+                        <ipxact:displayName>pllclkbypass</ipxact:displayName>
+                        <ipxact:description>Bypasses the internal PLL.</ipxact:description>
+                        <ipxact:bitOffset>2</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_def3_3_3</ipxact:name>
+                        <ipxact:displayName>dphy_def3_3_3</ipxact:displayName>
+                        <ipxact:description>These bits must be set to the indicated value when writing to this register. Otherwise, the IP may malfunction.</ipxact:description>
+                        <ipxact:bitOffset>3</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>1</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG4</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG4</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 4</ipxact:description>
+                    <ipxact:addressOffset>4</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>dphy_def3_2_0</ipxact:name>
+                        <ipxact:displayName>dphy_def3_2_0</ipxact:displayName>
+                        <ipxact:description>These bits must be set to the indicated value when writing to this register. Otherwise, the IP may malfunction.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>4</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>3</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>cn_0_0</ipxact:name>
+                        <ipxact:displayName>cn_0_0</ipxact:displayName>
+                        <ipxact:description>The N parameter of the internal PLL in the equation: Output = M/(N×O).</ipxact:description>
+                        <ipxact:bitOffset>3</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG5</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG5</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 5</ipxact:description>
+                    <ipxact:addressOffset>5</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>cn_4_1</ipxact:name>
+                        <ipxact:displayName>cn_4_1</ipxact:displayName>
+                        <ipxact:description>The N parameter of the internal PLL in the equation: Output = M/(N×O).</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG6</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG6</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 6</ipxact:description>
+                    <ipxact:addressOffset>6</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>cm_3_0</ipxact:name>
+                        <ipxact:displayName>cm_3_0</ipxact:displayName>
+                        <ipxact:description>LSB of the M parameter of the internal PLL in the equation: Output = M/(N×O).</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG7</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG7</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 7</ipxact:description>
+                    <ipxact:addressOffset>7</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>cm_7_4</ipxact:name>
+                        <ipxact:displayName>cm_7_4</ipxact:displayName>
+                        <ipxact:description>MSB of the M parameter of the internal PLL in the equation: Output = M/(N×O).</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG8</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG8</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 8</ipxact:description>
+                    <ipxact:addressOffset>8</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>co_2_0</ipxact:name>
+                        <ipxact:displayName>co_2_0</ipxact:displayName>
+                        <ipxact:description>The O parameter of the internal PLL in the equation: Output = M/(N×O).</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>3</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>txdatawidthhs_0_0</ipxact:name>
+                        <ipxact:displayName>txdatawidthhs_0_0</ipxact:displayName>
+                        <ipxact:description>LSB High-Speed Transmit Byte Clock.</ipxact:description>
+                        <ipxact:bitOffset>3</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG9</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG9</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 9</ipxact:description>
+                    <ipxact:addressOffset>9</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>txdatawidthhs_1_1</ipxact:name>
+                        <ipxact:displayName>txdatawidthhs_1_1</ipxact:displayName>
+                        <ipxact:description>MSB High-Speed Transmit Byte Clock.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_rxdwdhs</ipxact:name>
+                        <ipxact:displayName>dphy_rxdwdhs</ipxact:displayName>
+                        <ipxact:description>High-Speed Receive Data Width Select.</ipxact:description>
+                        <ipxact:bitOffset>1</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>1</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_lane0_sel_0</ipxact:name>
+                        <ipxact:displayName>dphy_lane0_sel_0</ipxact:displayName>
+                        <ipxact:description>This determines which lane acts as data lane 0 in HS Operation mode.</ipxact:description>
+                        <ipxact:bitOffset>3</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REGA</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REGA</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register A</ipxact:description>
+                    <ipxact:addressOffset>10</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>dphy_lane0_sel_1</ipxact:name>
+                        <ipxact:displayName>dphy_lane0_sel_1</ipxact:displayName>
+                        <ipxact:description>This determines which lane acts as data lane 0 in HS Operation mode.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_num_lanes</ipxact:name>
+                        <ipxact:displayName>dphy_num_lanes</ipxact:displayName>
+                        <ipxact:description>Sets the number of active lanes.</ipxact:description>
+                        <ipxact:bitOffset>1</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_defa_3_3</ipxact:name>
+                        <ipxact:displayName>dphy_defa_3_3</ipxact:displayName>
+                        <ipxact:description>These bits must be set to the indicated value when writing to this register. Otherwise, the IP may malfunction.</ipxact:description>
+                        <ipxact:bitOffset>3</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>1</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REGC</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REGC</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register C</ipxact:description>
+                    <ipxact:addressOffset>12</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>dphy_defc_0_0</ipxact:name>
+                        <ipxact:displayName>dphy_defc_0_0</ipxact:displayName>
+                        <ipxact:description>These bits must be set to the indicated value when writing to this register. Otherwise, the IP may malfunction.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>uc_PRG_HS_PREPARE</ipxact:name>
+                        <ipxact:displayName>uc_PRG_HS_PREPARE</ipxact:displayName>
+                        <ipxact:description>T_CLK_PREPARE time in the beginning of high-speed transmission mode. For clock pin.</ipxact:description>
+                        <ipxact:bitOffset>1</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>uc_PRG_HS_ZERO_1_0</ipxact:name>
+                        <ipxact:displayName>uc_PRG_HS_ZERO_1_0</ipxact:displayName>
+                        <ipxact:description>Bits used to program T_CLK_ZERO time in the beginning of high-speed transmission mode. For clock pin.</ipxact:description>
+                        <ipxact:bitOffset>2</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REGD</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REGD</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register D</ipxact:description>
+                    <ipxact:addressOffset>13</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>uc_PRG_HS_ZERO_5_2</ipxact:name>
+                        <ipxact:displayName>uc_PRG_HS_ZERO_5_2</ipxact:displayName>
+                        <ipxact:description>Bits used to program T_CLK_ZERO time in the beginning of high-speed transmission mode. For clock pin.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REGE</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REGE</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register E</ipxact:description>
+                    <ipxact:addressOffset>14</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>uc_PRG_HS_ZERO_6_6</ipxact:name>
+                        <ipxact:displayName>uc_PRG_HS_ZERO_6_6</ipxact:displayName>
+                        <ipxact:description>Bits used to program T_CLK_ZERO time in the beginning of high-speed transmission mode. For clock pin.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>uc_PRG_HS_TRAIL_2_0</ipxact:name>
+                        <ipxact:displayName>uc_PRG_HS_TRAIL_2_0</ipxact:displayName>
+                        <ipxact:description>Bits used to program T_HS_TRAIL time in the end of high-speed transmission mode. For clock pin.</ipxact:description>
+                        <ipxact:bitOffset>1</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>3</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REGF</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REGF</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register F</ipxact:description>
+                    <ipxact:addressOffset>15</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>uc_PRG_HS_TRAIL_4_3</ipxact:name>
+                        <ipxact:displayName>uc_PRG_HS_TRAIL_4_3</ipxact:displayName>
+                        <ipxact:description>Bits used to program T_HS_TRAIL time in the end of high-speed transmission mode. For clock pin.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_deff_3_2</ipxact:name>
+                        <ipxact:displayName>dphy_deff_3_2</ipxact:displayName>
+                        <ipxact:description>These bits must be set to the indicated value when writing to this register. Otherwise, the IP may malfunction.</ipxact:description>
+                        <ipxact:bitOffset>2</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG11</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG11</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 11</ipxact:description>
+                    <ipxact:addressOffset>17</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>u_PRG_HS_PREPARE_1_0</ipxact:name>
+                        <ipxact:displayName>u_PRG_HS_PREPARE_1_0</ipxact:displayName>
+                        <ipxact:description>T_HS_PREPARE time in the beginning of high-speed transmission mode. For data pins.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>u_PRG_HS_ZERO_1_0</ipxact:name>
+                        <ipxact:displayName>u_PRG_HS_ZERO_1_0</ipxact:displayName>
+                        <ipxact:description>Bits used to program T_HS_ZERO time in the beginning of high-speed transmission mode. For data pins.</ipxact:description>
+                        <ipxact:bitOffset>2</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG12</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG12</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 12</ipxact:description>
+                    <ipxact:addressOffset>18</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>u_PRG_HS_ZERO_5_2</ipxact:name>
+                        <ipxact:displayName>u_PRG_HS_ZERO_5_2</ipxact:displayName>
+                        <ipxact:description>Bits used to program T_HS_ZERO time in the beginning of high-speed transmission mode. For data pins.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG13</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG13</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 13</ipxact:description>
+                    <ipxact:addressOffset>19</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>u_PRG_HS_TRAIL_3_0</ipxact:name>
+                        <ipxact:displayName>u_PRG_HS_TRAIL_3_0</ipxact:displayName>
+                        <ipxact:description>Bits used to program T_HS_TRAIL time in the end of high-speed transmission mode. For data pins.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG14</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG14</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 14</ipxact:description>
+                    <ipxact:addressOffset>20</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>u_PRG_HS_TRAIL_5_4</ipxact:name>
+                        <ipxact:displayName>u_PRG_HS_TRAIL_5_4</ipxact:displayName>
+                        <ipxact:description>Bits used to program T_HS_TRAIL time in the end of high-speed transmission mode. For data pins.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>TEST_ENBL_1_0</ipxact:name>
+                        <ipxact:displayName>TEST_ENBL_1_0</ipxact:displayName>
+                        <ipxact:description>Six-bit signal that enables the testing modes.</ipxact:description>
+                        <ipxact:bitOffset>2</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG15</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG15</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 15</ipxact:description>
+                    <ipxact:addressOffset>21</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>TEST_ENBL_5_2</ipxact:name>
+                        <ipxact:displayName>TEST_ENBL_5_2</ipxact:displayName>
+                        <ipxact:description>Six-bit signal that enables the testing modes.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG16</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG16</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 16</ipxact:description>
+                    <ipxact:addressOffset>22</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>TEST_PATTERN_3_0</ipxact:name>
+                        <ipxact:displayName>TEST_PATTERN_3_0</ipxact:displayName>
+                        <ipxact:description>TEST_PATTERN.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG17</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG17</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 17</ipxact:description>
+                    <ipxact:addressOffset>23</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>TEST_PATTERN_7_4</ipxact:name>
+                        <ipxact:displayName>TEST_PATTERN_7_4</ipxact:displayName>
+                        <ipxact:description>TEST_PATTERN.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG18</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG18</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 18</ipxact:description>
+                    <ipxact:addressOffset>24</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>TEST_PATTERN_11_8</ipxact:name>
+                        <ipxact:displayName>TEST_PATTERN_11_8</ipxact:displayName>
+                        <ipxact:description>TEST_PATTERN.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG19</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG19</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 19</ipxact:description>
+                    <ipxact:addressOffset>25</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>TEST_PATTERN_15_12</ipxact:name>
+                        <ipxact:displayName>TEST_PATTERN_15_12</ipxact:displayName>
+                        <ipxact:description>TEST_PATTERN.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG1A</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG1A</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 1A</ipxact:description>
+                    <ipxact:addressOffset>26</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>TEST_PATTERN_19_16</ipxact:name>
+                        <ipxact:displayName>TEST_PATTERN_19_16</ipxact:displayName>
+                        <ipxact:description>TEST_PATTERN.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG1B</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG1B</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 1B</ipxact:description>
+                    <ipxact:addressOffset>27</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>TEST_PATTERN_23_20</ipxact:name>
+                        <ipxact:displayName>TEST_PATTERN_23_20</ipxact:displayName>
+                        <ipxact:description>TEST_PATTERN.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG1C</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG1C</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 1C</ipxact:description>
+                    <ipxact:addressOffset>28</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>TEST_PATTERN_27_24</ipxact:name>
+                        <ipxact:displayName>TEST_PATTERN_27_24</ipxact:displayName>
+                        <ipxact:description>TEST_PATTERN.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG1D</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG1D</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 1D</ipxact:description>
+                    <ipxact:addressOffset>29</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>TEST_PATTERN_28_31</ipxact:name>
+                        <ipxact:displayName>TEST_PATTERN_28_31</ipxact:displayName>
+                        <ipxact:description>TEST_PATTERN.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>4</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>HARD_DPHY_REG1E</ipxact:name>
+                    <ipxact:displayName>HARD_DPHY_REG1E</ipxact:displayName>
+                    <ipxact:description>Hard D-PHY Register 1E</ipxact:description>
+                    <ipxact:addressOffset>30</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>false</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>cont_clk_mode</ipxact:name>
+                        <ipxact:displayName>cont_clk_mode</ipxact:displayName>
+                        <ipxact:description>Enables the clock lane of the secondary device to maintain HS reception state during continuous clock mode operation.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>1</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>1</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>dphy_def1e_3_1</ipxact:name>
+                        <ipxact:displayName>dphy_def1e_3_1</ipxact:displayName>
+                        <ipxact:description>These bits must be set to the indicated value when writing to this register. Otherwise, the IP may malfunction.</ipxact:description>
+                        <ipxact:bitOffset>1</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>3</ipxact:bitWidth>
+                        <ipxact:volatile>false</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tLPX_ADDR</ipxact:name>
+                    <ipxact:displayName>tLPX_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of any Low-Power state register address.</ipxact:description>
+                    <ipxact:addressOffset>31</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tLPX</ipxact:name>
+                        <ipxact:displayName>tLPX</ipxact:displayName>
+                        <ipxact:description>Duration of any Low-Power state.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tCLK_PREP_ADDR</ipxact:name>
+                    <ipxact:displayName>tCLK_PREP_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of the LP-00 clock state immediately before the HS-0 clock state in the LP-to-HS sequence register address.</ipxact:description>
+                    <ipxact:addressOffset>32</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tCLK_PREP</ipxact:name>
+                        <ipxact:displayName>tCLK_PREP</ipxact:displayName>
+                        <ipxact:description>Duration of the LP-00 clock state immediately before the HS-0 clock state in the LP-to-HS sequence.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tCLK_HSZERO_ADDR</ipxact:name>
+                    <ipxact:displayName>TLPX</ipxact:displayName>
+                    <ipxact:description>Duration of the clock HS-0 state prior to starting the actual toggling of the high-speed clock register address.</ipxact:description>
+                    <ipxact:addressOffset>33</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tCLK_HSZERO</ipxact:name>
+                        <ipxact:displayName>tCLK_HSZERO</ipxact:displayName>
+                        <ipxact:description>Duration of the clock HS-0 state prior to starting the actual toggling of the high-speed clock.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tCLKPRE_ADDR</ipxact:name>
+                    <ipxact:displayName>tCLKPRE_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of the LP-00 clock state immediately before the HS-0 clock state in the LP-to-HS sequence register address.</ipxact:description>
+                    <ipxact:addressOffset>34</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tCLKPRE</ipxact:name>
+                        <ipxact:displayName>tCLKPRE</ipxact:displayName>
+                        <ipxact:description>Duration of the LP-00 clock state immediately before the HS-0 clock state in the LP-to-HS sequence.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tCLKPOST_ADDR</ipxact:name>
+                    <ipxact:displayName>tCLKPOST_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of the HS clock after the last associated Data Lane has transitioned to LP Mode register address.</ipxact:description>
+                    <ipxact:addressOffset>35</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tCLKPOST</ipxact:name>
+                        <ipxact:displayName>tCLKPOST</ipxact:displayName>
+                        <ipxact:description>Duration of the HS clock after the last associated Data Lane has transitioned to LP Mode.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tCLKTRAIL_ADDR</ipxact:name>
+                    <ipxact:displayName>tCLKTRAIL_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of the HS-0 state after the last clock bit of an HS transmission burst register address.</ipxact:description>
+                    <ipxact:addressOffset>36</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tCLKTRAIL</ipxact:name>
+                        <ipxact:displayName>tCLKTRAIL</ipxact:displayName>
+                        <ipxact:description>Duration of the HS-0 state after the last clock bit of an HS transmission burst.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tCLKEXIT_ADDR</ipxact:name>
+                    <ipxact:displayName>tCLKEXIT_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of the clock LP-11 state following an HS transmission burst register address.</ipxact:description>
+                    <ipxact:addressOffset>37</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tCLKEXIT</ipxact:name>
+                        <ipxact:displayName>tCLKEXIT</ipxact:displayName>
+                        <ipxact:description>Duration of the clock LP-11 state following an HS transmission burst.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tDATPREP_ADDR</ipxact:name>
+                    <ipxact:displayName>tDATPREP_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of the LP-00 Line state before the HS-0 Line state register address.</ipxact:description>
+                    <ipxact:addressOffset>38</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tDATPREP</ipxact:name>
+                        <ipxact:displayName>tDATPREP</ipxact:displayName>
+                        <ipxact:description>Duration of the LP-00 Line state before the HS-0 Line state.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tDAT_HSZERO_ADDR</ipxact:name>
+                    <ipxact:displayName>tDAT_HSZERO_ADDR</ipxact:displayName>
+                    <ipxact:description>Delay from the LP-00 State to the assertion of the d_hs_rdy_o signal register address.</ipxact:description>
+                    <ipxact:addressOffset>39</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tDAT_HSZERO</ipxact:name>
+                        <ipxact:displayName>tDAT_HSZERO</ipxact:displayName>
+                        <ipxact:description>Delay from the LP-00 State to the assertion of the d_hs_rdy_o signal.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tDATTRAIL_ADDR</ipxact:name>
+                    <ipxact:displayName>tDATTRAIL_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of the flipped bit after the last payload data bit of an HS transmission burst register address.</ipxact:description>
+                    <ipxact:addressOffset>40</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tDATTRAIL</ipxact:name>
+                        <ipxact:displayName>tDATTRAIL</ipxact:displayName>
+                        <ipxact:description>Duration of the flipped bit after the last payload data bit of an HS transmission burst.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tDATEXIT_ADDR</ipxact:name>
+                    <ipxact:displayName>tDATEXIT_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of the data LP-11 state following an HS transmission burst register address.</ipxact:description>
+                    <ipxact:addressOffset>41</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tDATEXIT</ipxact:name>
+                        <ipxact:displayName>tDATEXIT</ipxact:displayName>
+                        <ipxact:description>Duration of the data LP-11 state following an HS transmission burst.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>VC_DT_ADDR</ipxact:name>
+                    <ipxact:displayName>VC_DT_ADDR</ipxact:displayName>
+                    <ipxact:description>Virtual channel and Data type register address</ipxact:description>
+                    <ipxact:addressOffset>42</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-only</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>data_type</ipxact:name>
+                        <ipxact:displayName>data_type</ipxact:displayName>
+                        <ipxact:description>Header Packet Data Type.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>6</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-only</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                    <ipxact:field>
+                        <ipxact:name>virtual_channel</ipxact:name>
+                        <ipxact:displayName>virtual_channel</ipxact:displayName>
+                        <ipxact:description>Virtual Channel ID.</ipxact:description>
+                        <ipxact:bitOffset>6</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>2</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-only</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>WCH_ADDR</ipxact:name>
+                    <ipxact:displayName>WCH_ADDR</ipxact:displayName>
+                    <ipxact:description>Word Count (MSB).</ipxact:description>
+                    <ipxact:addressOffset>43</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-only</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>wc_msb</ipxact:name>
+                        <ipxact:displayName>wc_msb</ipxact:displayName>
+                        <ipxact:description>Word Count (MSB).</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-only</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>WCL_ADDR</ipxact:name>
+                    <ipxact:displayName>WCL_ADDR</ipxact:displayName>
+                    <ipxact:description>Word Count (LSB).</ipxact:description>
+                    <ipxact:addressOffset>44</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-only</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>wc_lsb</ipxact:name>
+                        <ipxact:displayName>wc_lsb</ipxact:displayName>
+                        <ipxact:description>Word Count (LSB).</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-only</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tSKEWCAL_INIT_L_ADDR</ipxact:name>
+                    <ipxact:displayName>tSKEWCAL_INIT_L_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of Initial Skew Calibration register address.</ipxact:description>
+                    <ipxact:addressOffset>45</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tSKEWCAL_LSB_INIT</ipxact:name>
+                        <ipxact:displayName>tSKEWCAL_LSB_INIT</ipxact:displayName>
+                        <ipxact:description>Duration of Initial Skew Calibration.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tSKEWCAL_INIT_H_ADDR</ipxact:name>
+                    <ipxact:displayName>tSKEWCAL_INIT_H_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of Initial Skew Calibration register address.</ipxact:description>
+                    <ipxact:addressOffset>46</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tSKEWCAL_MSB_INIT</ipxact:name>
+                        <ipxact:displayName>tSKEWCAL_MSB_INIT</ipxact:displayName>
+                        <ipxact:description>Duration of Initial Skew Calibration.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tSKEWCAL_PERIOD_L_ADDR</ipxact:name>
+                    <ipxact:displayName>tSKEWCAL_PERIOD_L_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of Periodic Skew Calibration register address.</ipxact:description>
+                    <ipxact:addressOffset>47</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tSKEWCAL_PERIOD_LSB</ipxact:name>
+                        <ipxact:displayName>tSKEWCAL_PERIOD_LSB</ipxact:displayName>
+                        <ipxact:description>Duration of Periodic Skew Calibration.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tSKEWCAL_PERIOD_H_ADDR</ipxact:name>
+                    <ipxact:displayName>tSKEWCAL_PERIOD_H_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration of Periodic Skew Calibration register address.</ipxact:description>
+                    <ipxact:addressOffset>48</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tSKEWCAL_PERIOD_MSB</ipxact:name>
+                        <ipxact:displayName>tSKEWCAL_PERIOD_MSB</ipxact:displayName>
+                        <ipxact:description>Duration of Periodic Skew Calibration.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+                <ipxact:register>
+                    <ipxact:name>tSKEWCAL_HSZERO_ADDR</ipxact:name>
+                    <ipxact:displayName>tSKEWCAL_HSZERO_ADDR</ipxact:displayName>
+                    <ipxact:description>Duration when the data lanes are in HS-0 state before transmitting the sync sequence for HS skew calibration register address.</ipxact:description>
+                    <ipxact:addressOffset>49</ipxact:addressOffset>
+                    <ipxact:size>8</ipxact:size>
+                    <ipxact:volatile>true</ipxact:volatile>
+                    <ipxact:access>read-write</ipxact:access>
+                    <ipxact:field>
+                        <ipxact:name>tSKEWCAL_HSZERO</ipxact:name>
+                        <ipxact:displayName>tSKEWCAL_HSZERO</ipxact:displayName>
+                        <ipxact:description>Duration when the data lanes are in HS-0 state before transmitting the sync sequence for HS skew calibration.</ipxact:description>
+                        <ipxact:bitOffset>0</ipxact:bitOffset>
+                        <ipxact:resets>
+                            <ipxact:reset>
+                                <ipxact:value>0</ipxact:value>
+                            </ipxact:reset>
+                        </ipxact:resets>
+                        <ipxact:bitWidth>8</ipxact:bitWidth>
+                        <ipxact:volatile>true</ipxact:volatile>
+                        <ipxact:access>read-write</ipxact:access>
+                        <ipxact:testable testConstraint="unconstrained">true</ipxact:testable>
+                    </ipxact:field>
+                </ipxact:register>
+            </ipxact:addressBlock>
+        </ipxact:memoryMap>
+    </ipxact:memoryMaps>
+    <ipxact:model>
+        <ipxact:instantiations>
+            <ipxact:componentInstantiation>
+                <ipxact:name>dphytx_ip</ipxact:name>
+            </ipxact:componentInstantiation>
+            <ipxact:designInstantiation>
+                <ipxact:name>dphytx_ip_design</ipxact:name>
+                <ipxact:designRef library="ip" name="dphytx_ip" vendor="latticesemi.com" version="2.4.1"/>
+            </ipxact:designInstantiation>
+        </ipxact:instantiations>
+        <ipxact:ports>
+            <ipxact:port>
+                <ipxact:name>lmmi_clk_i</ipxact:name>
+                <ipxact:displayName>lmmi_clk_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>lmmi_resetn_i</ipxact:name>
+                <ipxact:displayName>lmmi_resetn_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>lmmi_wdata_i</ipxact:name>
+                <ipxact:displayName>lmmi_wdata_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                    <ipxact:vectors>
+                        <ipxact:vector>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:vector>
+                    </ipxact:vectors>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>lmmi_wr_rdn_i</ipxact:name>
+                <ipxact:displayName>lmmi_wr_rdn_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>lmmi_offset_i</ipxact:name>
+                <ipxact:displayName>lmmi_offset_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                    <ipxact:vectors>
+                        <ipxact:vector>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:vector>
+                    </ipxact:vectors>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>lmmi_request_i</ipxact:name>
+                <ipxact:displayName>lmmi_request_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>lmmi_ready_o</ipxact:name>
+                <ipxact:displayName>lmmi_ready_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>lmmi_rdata_o</ipxact:name>
+                <ipxact:displayName>lmmi_rdata_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                    <ipxact:vectors>
+                        <ipxact:vector>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:vector>
+                    </ipxact:vectors>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>lmmi_rdata_valid_o</ipxact:name>
+                <ipxact:displayName>lmmi_rdata_valid_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>ref_clk_i</ipxact:name>
+                <ipxact:displayName>ref_clk_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>reset_n_i</ipxact:name>
+                <ipxact:displayName>reset_n_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>pd_dphy_i</ipxact:name>
+                <ipxact:displayName>pd_dphy_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>byte_or_pkt_data_i</ipxact:name>
+                <ipxact:displayName>byte_or_pkt_data_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                    <ipxact:vectors>
+                        <ipxact:vector>
+                            <ipxact:left>31</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:vector>
+                    </ipxact:vectors>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>byte_or_pkt_data_en_i</ipxact:name>
+                <ipxact:displayName>byte_or_pkt_data_en_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>vc_i</ipxact:name>
+                <ipxact:displayName>vc_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                    <ipxact:vectors>
+                        <ipxact:vector>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:vector>
+                    </ipxact:vectors>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>dt_i</ipxact:name>
+                <ipxact:displayName>dt_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                    <ipxact:vectors>
+                        <ipxact:vector>
+                            <ipxact:left>5</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:vector>
+                    </ipxact:vectors>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>wc_i</ipxact:name>
+                <ipxact:displayName>wc_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                    <ipxact:vectors>
+                        <ipxact:vector>
+                            <ipxact:left>15</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:vector>
+                    </ipxact:vectors>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>d_hs_en_i</ipxact:name>
+                <ipxact:displayName>d_hs_en_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>tinit_done_o</ipxact:name>
+                <ipxact:displayName>tinit_done_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>pll_lock_o</ipxact:name>
+                <ipxact:displayName>pll_lock_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>pix2byte_rstn_o</ipxact:name>
+                <ipxact:displayName>pix2byte_rstn_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>pkt_format_ready_o</ipxact:name>
+                <ipxact:displayName>pkt_format_ready_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>d_hs_rdy_o</ipxact:name>
+                <ipxact:displayName>d_hs_rdy_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>byte_clk_o</ipxact:name>
+                <ipxact:displayName>byte_clk_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>ready_o</ipxact:name>
+                <ipxact:displayName>ready_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>ddr_reset_o</ipxact:name>
+                <ipxact:displayName>ddr_reset_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>eclk_syncclk_o</ipxact:name>
+                <ipxact:displayName>eclk_syncclk_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>c2d_ready_o</ipxact:name>
+                <ipxact:displayName>c2d_ready_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>phdr_xfr_done_o</ipxact:name>
+                <ipxact:displayName>phdr_xfr_done_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>ld_pyld_o</ipxact:name>
+                <ipxact:displayName>ld_pyld_o</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>out</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>clk_p_io</ipxact:name>
+                <ipxact:displayName>clk_p_io</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>inout</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>clk_n_io</ipxact:name>
+                <ipxact:displayName>clk_n_io</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>inout</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>d_p_io</ipxact:name>
+                <ipxact:displayName>d_p_io</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>inout</ipxact:direction>
+                    <ipxact:vectors>
+                        <ipxact:vector>
+                            <ipxact:left>3</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:vector>
+                    </ipxact:vectors>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>d_n_io</ipxact:name>
+                <ipxact:displayName>d_n_io</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>inout</ipxact:direction>
+                    <ipxact:vectors>
+                        <ipxact:vector>
+                            <ipxact:left>3</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:vector>
+                    </ipxact:vectors>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>pll_clkop_i</ipxact:name>
+                <ipxact:displayName>pll_clkop_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>pll_clkos_i</ipxact:name>
+                <ipxact:displayName>pll_clkos_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>pll_lock_i</ipxact:name>
+                <ipxact:displayName>pll_lock_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>sp_en_i</ipxact:name>
+                <ipxact:displayName>sp_en_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+            <ipxact:port>
+                <ipxact:name>lp_en_i</ipxact:name>
+                <ipxact:displayName>lp_en_i</ipxact:displayName>
+                <ipxact:wire>
+                    <ipxact:direction>in</ipxact:direction>
+                </ipxact:wire>
+            </ipxact:port>
+        </ipxact:ports>
+    </ipxact:model>
+    <ipxact:fileSets>
+        <ipxact:fileSet>
+            <ipxact:name>ipx_file_list</ipxact:name>
+            <ipxact:file>
+                <ipxact:name>rtl/dphytx_ip_bb.sv</ipxact:name>
+                <ipxact:fileType user="black_box_verilog">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>dphytx_ip.cfg</ipxact:name>
+                <ipxact:fileType user="cfg">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>misc/dphytx_ip_tmpl.sv</ipxact:name>
+                <ipxact:fileType user="template_verilog">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>misc/dphytx_ip_tmpl.vhd</ipxact:name>
+                <ipxact:fileType user="template_vhdl">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>rtl/dphytx_ip.sv</ipxact:name>
+                <ipxact:fileType user="top_level_system_verilog">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>constraints/dphytx_ip</ipxact:name>
+                <ipxact:fileType user="tcl_constraints">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>constraints/constraint.sdc</ipxact:name>
+                <ipxact:fileType user="tcl_constraints">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>constraints/dphytx_ip.ldc</ipxact:name>
+                <ipxact:fileType user="timing_constraints">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>testbench/dut_params.v</ipxact:name>
+                <ipxact:fileType user="dependency_file">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>testbench/dut_inst.v</ipxact:name>
+                <ipxact:fileType user="dependency_file">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>eval/dut_params.v</ipxact:name>
+                <ipxact:fileType user="dependency_file">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>eval/dut_inst.v</ipxact:name>
+                <ipxact:fileType user="dependency_file">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>design.xml</ipxact:name>
+                <ipxact:fileType user="IP-XACT_design">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>testbench/lscc_dphy_tx_model.sv</ipxact:name>
+                <ipxact:fileType user="testbench">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>testbench/rx_model.sv</ipxact:name>
+                <ipxact:fileType user="testbench">user</ipxact:fileType>
+            </ipxact:file>
+            <ipxact:file>
+                <ipxact:name>testbench/tb_top.sv</ipxact:name>
+                <ipxact:fileType user="testbench">user</ipxact:fileType>
+            </ipxact:file>
+        </ipxact:fileSet>
+    </ipxact:fileSets>
+    <ipxact:vendorExtensions>
+        <lsccip:moduleRef lsccip:display_name="CSI-2/DSI D-PHY Transmitter" lsccip:display_vendor="latticesemi.com" lsccip:library="ip" lsccip:name="dphy_tx" lsccip:vendor="latticesemi.com" lsccip:version="2.4.1"/>
+        <lsccip:deviceInfo>
+            <lsccip:device>LAV-AT-E70</lsccip:device>
+            <lsccip:device_int>ap6a400ce</lsccip:device_int>
+            <lsccip:package>LFG1156</lsccip:package>
+            <lsccip:package_int>LFG1156</lsccip:package_int>
+            <lsccip:performanceGrade>3</lsccip:performanceGrade>
+            <lsccip:speed_int>3</lsccip:speed_int>
+            <lsccip:operation>Commercial</lsccip:operation>
+            <lsccip:family>LAV-AT</lsccip:family>
+            <lsccip:architecture>ap6a00b</lsccip:architecture>
+            <lsccip:partnumber>LAV-AT-E70-3LFG1156C</lsccip:partnumber>
+        </lsccip:deviceInfo>
+        <lsccip:generationInfo>
+            <lsccip:fileVersion>20180929</lsccip:fileVersion>
+            <lsccip:createdTimestamp>2026 05 18 16:50:51</lsccip:createdTimestamp>
+            <lsccip:radiantBuild>&quot;Lattice Radiant Software&quot; (64-bit) 2026.1.t.141.0</lsccip:radiantBuild>
+        </lsccip:generationInfo>
+    </ipxact:vendorExtensions>
+</ipxact:component>

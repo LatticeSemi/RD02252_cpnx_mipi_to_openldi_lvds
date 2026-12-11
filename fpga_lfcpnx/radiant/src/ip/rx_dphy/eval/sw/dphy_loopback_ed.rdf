@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RadiantProject version="4.2" radiant="2026.1.t.141.0" title="dphy_loopback_ed" device="LAV-AT-E70-3LFG1156C" performance_grade="3" family_int="ap6a00b" device_int="ap6a400cee" package_int="LFG1156" operation_int="COM" speed_int="3" default_implementation="impl_1">
+    <Options/>
+    <Implementation title="impl_1" dir="impl_1" description="impl_1" synthesis="synplify" default_strategy="Strategy1">
+        <Options def_top="lscc_mipi_val_top" top="lscc_mipi_val_top"/>
+        <Source name="../source/defines_avant.v" type="Verilog" type_short="Verilog">
+            <Options/>
+        </Source>
+        <Source name="../source/lscc_mipi_val_top.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog" top_module="lscc_mipi_val_top"/>
+        </Source>
+        <Source name="dphyrx_ip/dphyrx_ip.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="pll_0_ip/pll_0_ip.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="dphytx_ip/dphytx_ip.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="../source/lscc_byte_check.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_byte_ctrlr.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_byte_gen.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_data_checker.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_lmmi_psctrl_mult.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_dyn_ctrl.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_mipi_rx.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_mipi_tx.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_rst_sync.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_2ffsync.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/lscc_stim_gen.sv" type="Verilog" type_short="Verilog">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="../source/tb_top.sv" type="Verilog" type_short="Verilog" syn_sim="SimOnly">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
+        <Source name="post_syn_sys_avant.pdc" type="Physical Constraints File" type_short="PDC">
+            <Options/>
+        </Source>
+    </Implementation>
+    <Strategy name="Strategy1" file="dphy_loopback_ed1.sty"/>
+</RadiantProject>

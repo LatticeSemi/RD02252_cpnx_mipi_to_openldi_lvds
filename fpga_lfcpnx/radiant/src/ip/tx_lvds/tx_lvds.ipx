@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="jd5d00" date="2026 07 12 19:46:04" device="LFCPNX-100" device_int="jd5d80" display_module="FPD-Link Transmitter" display_vendor="latticesemi.com" family="LFCPNX" gen_platform="Radiant" gen_platform_version="2026.1.0.37.0" generator="ipgen" library="ip" module="fpdlink_tx" name="tx_lvds" operation="Industrial" package="LFG672" package_int="LFG672" partnumber="LFCPNX-100-7LFG672I" source_format="Verilog" speed="7_High-Performance_1.0V" speed_int="10" vendor="latticesemi.com" version="1.9.0">
+ <Package>
+  <File modified="2026 07 12 19:46:03" name="rtl/tx_lvds_bb.sv" type="black_box_verilog"/>
+  <File modified="2026 07 12 19:46:03" name="tx_lvds.cfg" type="cfg"/>
+  <File modified="2026 07 12 19:46:03" name="misc/tx_lvds_tmpl.sv" type="template_verilog"/>
+  <File modified="2026 07 12 19:46:03" name="misc/tx_lvds_tmpl.vhd" type="template_vhdl"/>
+  <File modified="2026 07 12 19:46:03" name="rtl/tx_lvds.sv" type="top_level_system_verilog"/>
+  <File modified="2026 07 12 19:46:03" name="constraints/constraint.sdc" stage="lse:all,synplify:all" type="tcl_constraints"/>
+  <File modified="2026 07 12 19:46:03" name="constraints/tx_lvds.ldc" type="timing_constraints"/>
+  <File modified="2026 07 12 19:46:03" name="testbench/dut_params.v" type="dependency_file"/>
+  <File modified="2026 07 12 19:46:03" name="testbench/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 07 12 19:46:03" name="eval/dut_params.v" type="dependency_file"/>
+  <File modified="2026 07 12 19:46:03" name="eval/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 07 12 19:46:03" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 07 12 19:46:03" name="design.xml" type="IP-XACT_design"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/axi4lite_master.v" type="testbench_verilog"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/create_defines.py" type="testbench"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/lvds_data_monitor.sv" type="testbench_system_verilog"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/tb_params.vh" type="testbench"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/tb_top.sv" type="testbench_system_verilog"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/test_fpdlink_tx_back2back.vh" type="testbench"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/test_fpdlink_tx_reset0.vh" type="testbench"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/test_fpdlink_tx_reset1.vh" type="testbench"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/test_fpdlink_tx_reset2.vh" type="testbench"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/test_fpdlink_tx_reset3.vh" type="testbench"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/test_fpdlink_tx_reset4.vh" type="testbench"/>
+  <File modified="2026 07 12 13:52:43" name="testbench/test_fpdlink_tx_reset5.vh" type="testbench"/>
+  <File modified="2026 07 12 14:16:03" name="testbench/dut_defines.v" type="testbench_verilog"/>
+  <File modified="2026 07 12 13:52:43" name="eval/ip_tmp_eval.pdc" type="eval"/>
+  <File modified="2026 07 12 14:16:04" name="eval/constraint.pdc" type="eval"/>
+ </Package>
+</RadiantModule>

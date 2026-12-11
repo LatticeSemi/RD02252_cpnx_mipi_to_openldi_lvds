@@ -1,0 +1,69 @@
+set device "LFCPNX-100"
+set device_int "jd5d80"
+set package "LFG672"
+set package_int "LFG672"
+set speed "7_High-Performance_1.0V"
+set speed_int "10"
+set operation "Industrial"
+set family "LFCPNX"
+set architecture "jd5d00"
+set partnumber "LFCPNX-100-7LFG672I"
+set WRAPPER_INST "lscc_byte2pixel_inst"
+set FAMILY "LFCPNX"
+set RX_TYPE "CSI-2"
+set DSI_MODE "NONBURST_PULSES"
+set NUM_RX_LANE 4
+set RX_GEAR 8
+set BYTE_CLK_FREQ 25.000000
+set AXI4_RX "OFF"
+set SLAVE_DATA_W 56
+set NUM_TX_CH_INPUT 2
+set NUM_TX_CH 1
+set DT "6'h2D"
+set DT_OLD "6'h2D"
+set PD_BUS_WIDTH 28
+set CTRL_POL "POSITIVE"
+set VSA 5
+set HSA 8
+set SYNC_DELAY 5
+set SYNC_DELAY_CNTR_W 3
+set PIX_CLK_FREQ 28.571700
+set AXI4_TX "NATIVE"
+set MASTER_ACTDATA_W 30
+set MASTER_DATA_W 32
+set BYTE_SWAP "OFF"
+set BYTE_SWAP_UVSI "OFF"
+set UVSI_DATA_TYPE "RAW14"
+set CPP 1
+set BPC 14
+set BPC_RED 1
+set BPC_GREEN 1
+set BPC_BLUE 1
+set TD_WD_OUT 16
+set THRESHOLD 4
+set PIX_FIFO_DEPTH 16
+set PIX_FIFO_ADDR_WIDTH 4
+set FIFO_IMPL "HARD_IP"
+set WORD_CNT 3360
+set DEBUG_EN "OFF"
+set REG_INT "OFF"
+set NUM_PIXELS 2
+set FRAMES_CNT 1
+set LINES_CNT 1
+
+
+#-------------------------------------------------------------------------------
+# CLOCKS
+#----- 
+# Clock constraints are not automatically propagated from IP-level (*.LDC)
+# constraint. Clocks need to be defined at the system level. 
+# Refer to <proj_dir>/<instance_name>/eval/constraint.pdc for sample constraints.
+
+
+#===============================================================================
+# When the encrypted IP is synthesized with SynplifyPro, Radiant cannot apply 
+# the constraints from 
+# this file. To be able to apply these constraints, refer to the generated 
+# post-synthesis constraints (*.pdc) file inside the 
+# <proj_dir>/<instance_name>/eval/ folder.
+#===============================================================================

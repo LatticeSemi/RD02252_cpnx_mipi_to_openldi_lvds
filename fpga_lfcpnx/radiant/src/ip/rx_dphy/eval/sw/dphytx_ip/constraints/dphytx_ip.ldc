@@ -1,0 +1,92 @@
+set device "LAV-AT-E70"
+set device_int "ap6a400ce"
+set package "LFG1156"
+set package_int "LFG1156"
+set speed "3"
+set speed_int "3"
+set operation "Commercial"
+set family "LAV-AT"
+set architecture "ap6a00b"
+set partnumber "LAV-AT-E70-3LFG1156C"
+set WRAPPER_INST "lscc_dphy_tx_inst"
+set FAMILY "LAV-AT"
+set DEVICE "LAV-AT-E70"
+set TX_INTF "CSI2"
+set DPHY_IP "LATTICE"
+set NUM_TX_LANE 4
+set GEAR 8
+set DAT_INTLVD "OFF"
+set CIL_BYPASS "CIL_BYPASSED"
+set PKT_FORMAT "ON"
+set PKTHDR_FIFO_IMPL "HARD_IP"
+set LMMI "ON"
+set CSRCMD_IMPL "SYNC"
+set FREQ_CHANGE_TEST "OFF"
+set AXI4 "OFF"
+set PERIODIC_SKEWCAL "OFF"
+set FRAME_CNT_ENABLE "OFF"
+set FRAME_CNT_VAL 2
+set LINE_CNT_ENABLE "OFF"
+set VCX_EN "OFF"
+set EOTP_ENABLE "OFF"
+set LPTXESC "DISABLE"
+set BTA "DISABLE"
+set BYTE_ESC_CLOCKS "ASYNC"
+set TX_LINE_RATE_PER_LANE 800.000000
+set DELAYB_DEL_VALUE "50"
+set DELAYB_COARSE_DELAY "0NS"
+set CLK_MODE "HS_ONLY"
+set MAN_HSCLKCTRL_EN "OFF"
+set CTRL_CLK_EN "ON"
+set PLL_MODE "EXTERNAL"
+set ECLK_SCLK_ENABLE "ON"
+set BYTERST_MODE "SYNC"
+set REF_CLOCK_FREQ 100.000000
+set HSEL "DISABLED"
+set CN "11000"
+set CM "10000000"
+set CO "001"
+set TST "1001"
+set RSEL "01"
+set N 4
+set M 64
+set O 2
+set BYTE_CLK_FREQ 100.000000
+set TINIT_COUNT "ON"
+set TINIT_VALUE 1000
+set MISC_ON "ON"
+set T_LPX 6
+set T_DATPREP 5
+set T_SKEWCAL_HSZERO 10
+set T_DAT_HSZERO 13
+set T_DATTRAIL 9
+set T_DATEXIT 12
+set T_CLKPREP 4
+set T_CLK_HSZERO 28
+set T_CLKPRE 0
+set T_CLKPOST 14
+set T_CLKTRAIL 7
+set T_CLKEXIT 12
+set T_SKEWCAL_INIT 4097
+set T_SKEWCAL_PERIOD 129
+
+
+#-------------------------------------------------------------------------------
+# GENERAL NOTES
+# 
+#	A pre-synthesis constraint file in LDC format 
+#   (<ip_instance_path>/constraints/<instance_name>.ldc) that is automatically 
+#   used and propagated by the SW tool.
+#
+#   IP does not include clock-related constraints in pre-synthesis level. 
+#   You should constrain all clocks in the top-level constraint file of 
+#   the system.
+#
+#   Example evaluation post-synthesis constraint files in PDC format are 
+#   also provided under ip_instance_path>/eval/ directory. They can be used 
+#   to give you starting point for constraints of the system-level design. 
+#-------------------------------------------------------------------------------
+
+
+
+

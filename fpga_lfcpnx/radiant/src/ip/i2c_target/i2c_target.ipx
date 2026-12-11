@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="jd5d00" date="2026 07 12 20:26:10" device="LFCPNX-100" device_int="jd5d80" display_module="I2C Target" display_vendor="latticesemi.com" family="LFCPNX" gen_platform="IP Generation Executable" gen_platform_version="2026.1.0.37.0" generator="ipgen" library="ip" module="i2c_target" name="i2c_target" operation="Industrial" package="LFG672" package_int="LFG672" partnumber="LFCPNX-100-7LFG672I" source_format="Verilog" speed="7_High-Performance_1.0V" speed_int="10" vendor="latticesemi.com" version="2.6.0">
+ <Package>
+  <File modified="2026 07 12 20:26:10" name="rtl/i2c_target_bb.v" type="black_box_verilog"/>
+  <File modified="2026 07 12 20:26:10" name="i2c_target.cfg" type="cfg"/>
+  <File modified="2026 07 12 20:26:10" name="misc/i2c_target_tmpl.v" type="template_verilog"/>
+  <File modified="2026 07 12 20:26:10" name="misc/i2c_target_tmpl.vhd" type="template_vhdl"/>
+  <File modified="2026 07 12 20:26:10" name="rtl/i2c_target.v" type="top_level_verilog"/>
+  <File modified="2026 07 12 20:26:10" name="constraints/i2c_target.ldc" type="timing_constraints"/>
+  <File modified="2026 07 12 20:26:10" name="testbench/dut_params.v" type="dependency_file"/>
+  <File modified="2026 07 12 20:26:10" name="testbench/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 07 12 20:26:10" name="eval/dut_params.v" type="dependency_file"/>
+  <File modified="2026 07 12 20:26:10" name="eval/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 07 12 20:26:10" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 07 12 20:26:10" name="design.xml" type="IP-XACT_design"/>
+  <File modified="2026 07 12 13:52:42" name="testbench/lscc_i2c_controller.v" type="testbench_verilog"/>
+  <File modified="2026 07 12 13:52:42" name="testbench/lscc_lmmi2apb.v" type="testbench_verilog"/>
+  <File modified="2026 07 12 13:52:42" name="testbench/lscc_lmmi_initiator.v" type="testbench_verilog"/>
+  <File modified="2026 07 12 13:52:42" name="testbench/tb_top.v" type="testbench_verilog"/>
+  <File modified="2026 07 12 14:56:10" name="eval/constraint.pdc" type="eval"/>
+  <File modified="2026 07 12 13:52:42" name="eval/create_constraint.py" type="eval"/>
+  <File modified="2026 07 12 13:52:42" name="driver/i2c_slave.c" type="driver_source"/>
+  <File modified="2026 07 12 13:52:42" name="driver/i2c_slave.h" type="driver_header"/>
+  <File modified="2026 07 12 13:52:42" name="driver/i2c_slave.xml" type="driver_metadata"/>
+  <File modified="2026 07 12 13:52:42" name="driver/i2c_slave_regs.h" type="driver_header"/>
+ </Package>
+</RadiantModule>

@@ -1,0 +1,303 @@
+#-------------------------------------------------------------------------------
+# TOP Settings
+#-------------------------------------------------------------------------------
+set TGTBOARD "EVALBOARD"
+set PLL_REFCLK_FREQ 125.00
+set PLL_REFCLK_PER [expr {double(round(1000000/$PLL_REFCLK_FREQ))/1000}] 
+#-------------------------------------------------------------------------------
+# Generated IP Settings
+#-------------------------------------------------------------------------------
+# Extracted from constraint_eval.pdc of dphyrx_ip
+set dphyrx_ip_device "LAV-AT-E70"
+set dphyrx_ip_device_int "ap6a400ce"
+set dphyrx_ip_package "LFG1156"
+set dphyrx_ip_package_int "LFG1156"
+set dphyrx_ip_speed "3"
+set dphyrx_ip_speed_int "3"
+set dphyrx_ip_operation "Commercial"
+set dphyrx_ip_family "LAV-AT"
+set dphyrx_ip_architecture "ap6a00b"
+set dphyrx_ip_partnumber "LAV-AT-E70-3LFG1156C"
+set dphyrx_ip_WRAPPER_INST "lscc_dphy_rx_inst"
+set dphyrx_ip_FAMILY "LAV-AT"
+set dphyrx_ip_DEVICE "LAV-AT-E70"
+set dphyrx_ip_SIM_MODE 0
+set dphyrx_ip_RX_TYPE "CSI2"
+set dphyrx_ip_DPHY_RX_IP "LATTICE"
+set dphyrx_ip_NUM_RX_LANE 4
+set dphyrx_ip_RX_GEAR 8
+set dphyrx_ip_DESKEW_EN "DISABLED"
+set dphyrx_ip_BYTECLK_MHZ 100
+set dphyrx_ip_BYTECLK_MHZ_FLOAT 100.000000
+set dphyrx_ip_RX_LP_M_FACTOR 1
+set dphyrx_ip_RX_LP_D_FACTOR 40
+set dphyrx_ip_RX_CLK_MODE "HS_ONLY"
+set dphyrx_ip_SYNCCLK_MHZ 100.000000
+set dphyrx_ip_HSEL "DISABLED"
+set dphyrx_ip_DYN_DEL_EN "OFF"
+set dphyrx_ip_DDRDLL_EN "OFF"
+set dphyrx_ip_DDRDLL_SHARE "OFF"
+set dphyrx_ip_DYN_SEQ_ON "OFF"
+set dphyrx_ip_TEST_PATTERN "0b10000000001000000000000000000000"
+set dphyrx_ip_CIL_BYPASS "CIL_BYPASSED"
+set dphyrx_ip_LANE_ALIGN "ON"
+set dphyrx_ip_PARSER "ON"
+set dphyrx_ip_AXI4 "OFF"
+set dphyrx_ip_LMMI "ON"
+set dphyrx_ip_CSRCMD_IMPL "SYNC"
+set dphyrx_ip_CRC_CHECK "ON"
+set dphyrx_ip_DYNAMIC_RECONFIG "ON"
+set dphyrx_ip_REF_DT "6'h30"
+set dphyrx_ip_VCX_ON "OFF"
+set dphyrx_ip_BACK2BACK "OFF"
+set dphyrx_ip_DROP_NULL "OFF"
+set dphyrx_ip_DATA_SETTLE_CYC 9
+set dphyrx_ip_T_DATA_SETTLE_INT 11
+set dphyrx_ip_T_DATA_SETTLE "0b001011"
+set dphyrx_ip_T_CLK_SETTLE_INT 15
+set dphyrx_ip_T_CLK_SETTLE "0b001111"
+set dphyrx_ip_DYN_DATSETTLE "OFF"
+set dphyrx_ip_FIFO_DEPTH 4
+set dphyrx_ip_FIFO_TYPE "HARD_IP"
+set dphyrx_ip_RX_FIFO "ON"
+set dphyrx_ip_RX_FIFO_TYPE "PINGPONG"
+set dphyrx_ip_RX_FIFO_IMPL "EBR"
+set dphyrx_ip_RX_FIFO_DEPTH 512
+set dphyrx_ip_NUM_QUE_ENT 4
+set dphyrx_ip_RX_FIFO_PKT_DLY 8
+set dphyrx_ip_RX_FIFO_CTR_WIDTH 3
+set dphyrx_ip_FR_FIFO_CLKMODE "DC"
+set dphyrx_ip_FIFO_IF "ALIGNED"
+set dphyrx_ip_RX_FIFO_MISC "OFF"
+set dphyrx_ip_DELAYB_DELMODE "ECLK_CENTERED"
+set dphyrx_ip_DELAYB_COARSEDEL "0NS"
+set dphyrx_ip_DELAYB_DELVAL "50"
+set dphyrx_ip_CTRL_DYNDEL "OFF"
+
+
+
+#---------------------------------------------------
+# Extracted from constraint_eval.pdc of dphytx_ip
+set dphytx_ip_device "LAV-AT-E70"
+set dphytx_ip_device_int "ap6a400ce"
+set dphytx_ip_package "LFG1156"
+set dphytx_ip_package_int "LFG1156"
+set dphytx_ip_speed "3"
+set dphytx_ip_speed_int "3"
+set dphytx_ip_operation "Commercial"
+set dphytx_ip_family "LAV-AT"
+set dphytx_ip_architecture "ap6a00b"
+set dphytx_ip_partnumber "LAV-AT-E70-3LFG1156C"
+set dphytx_ip_WRAPPER_INST "lscc_dphy_tx_inst"
+set dphytx_ip_FAMILY "LAV-AT"
+set dphytx_ip_DEVICE "LAV-AT-E70"
+set dphytx_ip_TX_INTF "CSI2"
+set dphytx_ip_DPHY_IP "LATTICE"
+set dphytx_ip_NUM_TX_LANE 4
+set dphytx_ip_GEAR 8
+set dphytx_ip_DAT_INTLVD "OFF"
+set dphytx_ip_CIL_BYPASS "CIL_BYPASSED"
+set dphytx_ip_PKT_FORMAT "ON"
+set dphytx_ip_PKTHDR_FIFO_IMPL "HARD_IP"
+set dphytx_ip_LMMI "ON"
+set dphytx_ip_CSRCMD_IMPL "SYNC"
+set dphytx_ip_FREQ_CHANGE_TEST "OFF"
+set dphytx_ip_AXI4 "OFF"
+set dphytx_ip_PERIODIC_SKEWCAL "OFF"
+set dphytx_ip_FRAME_CNT_ENABLE "OFF"
+set dphytx_ip_FRAME_CNT_VAL 2
+set dphytx_ip_LINE_CNT_ENABLE "OFF"
+set dphytx_ip_VCX_EN "OFF"
+set dphytx_ip_EOTP_ENABLE "OFF"
+set dphytx_ip_LPTXESC "DISABLE"
+set dphytx_ip_BTA "DISABLE"
+set dphytx_ip_BYTE_ESC_CLOCKS "ASYNC"
+set dphytx_ip_TX_LINE_RATE_PER_LANE 800.000000
+set dphytx_ip_DELAYB_DEL_VALUE "50"
+set dphytx_ip_DELAYB_COARSE_DELAY "0NS"
+set dphytx_ip_CLK_MODE "HS_ONLY"
+set dphytx_ip_MAN_HSCLKCTRL_EN "OFF"
+set dphytx_ip_CTRL_CLK_EN "ON"
+set dphytx_ip_PLL_MODE "EXTERNAL"
+set dphytx_ip_ECLK_SCLK_ENABLE "ON"
+set dphytx_ip_BYTERST_MODE "SYNC"
+set dphytx_ip_REF_CLOCK_FREQ 100.000000
+set dphytx_ip_HSEL "DISABLED"
+set dphytx_ip_CN "11000"
+set dphytx_ip_CM "10000000"
+set dphytx_ip_CO "001"
+set dphytx_ip_TST "1001"
+set dphytx_ip_RSEL "01"
+set dphytx_ip_N 4
+set dphytx_ip_M 64
+set dphytx_ip_O 2
+set dphytx_ip_BYTE_CLK_FREQ 100.000000
+set dphytx_ip_TINIT_COUNT "ON"
+set dphytx_ip_TINIT_VALUE 1000
+set dphytx_ip_MISC_ON "ON"
+set dphytx_ip_T_LPX 6
+set dphytx_ip_T_DATPREP 5
+set dphytx_ip_T_SKEWCAL_HSZERO 10
+set dphytx_ip_T_DAT_HSZERO 13
+set dphytx_ip_T_DATTRAIL 9
+set dphytx_ip_T_DATEXIT 12
+set dphytx_ip_T_CLKPREP 4
+set dphytx_ip_T_CLK_HSZERO 28
+set dphytx_ip_T_CLKPRE 0
+set dphytx_ip_T_CLKPOST 14
+set dphytx_ip_T_CLKTRAIL 7
+set dphytx_ip_T_CLKEXIT 12
+set dphytx_ip_T_SKEWCAL_INIT 4097
+set dphytx_ip_T_SKEWCAL_PERIOD 129
+
+
+
+
+#-------------------------------------------------------------------------------
+# SECTION : SETTINGS
+#------------------------------------------------------------------------------- 
+#-- No IP Related Parameters
+#   You must manually constrain this based on actual usage.
+#   Sample is currently set to SYNC_CLK frequency. 
+  set dphyrx_ip_LPCTRL_CLK_PERIOD [expr {double(round(1000000/$dphyrx_ip_SYNCCLK_MHZ))/1000}]
+  set dphyrx_ip_LMMI_CLK_PERIOD [expr {double(round(1000000/$dphyrx_ip_SYNCCLK_MHZ))/1000}]
+
+#-- With IP-Related Parameters
+  set dphyrx_ip_BYTE_CLK_PERIOD     [expr {(1000/$dphyrx_ip_BYTECLK_MHZ_FLOAT)}]
+  set dphyrx_ip_DPHY_CLK_PERIOD     [expr {$dphyrx_ip_BYTE_CLK_PERIOD*2/$dphyrx_ip_RX_GEAR}]
+  set dphyrx_ip_SYNC_CLK_PERIOD     [expr {double(round(1000000/$dphyrx_ip_SYNCCLK_MHZ))/1000}]
+  
+#-- No IP Related Parameters
+#   You must manually constrain this based on actual usage.
+#   Sample is currently set to REF_CLOCK_FREQ frequency. 
+  set dphytx_ip_LMMI_CLK_PERIOD [expr {double(round(1000000/$dphytx_ip_REF_CLOCK_FREQ))/1000}]
+
+#-- With IP-Related Parameters
+  set dphytx_ip_REF_CLOCK_PERIOD [expr {double(round(1000000/$dphytx_ip_REF_CLOCK_FREQ))/1000}]  
+  set dphytx_ip_DPHY_PERIOD      [expr {double(round(2000000/$dphytx_ip_TX_LINE_RATE_PER_LANE))/1000}] 
+  set dphytx_ip_BYTE_PERIOD      [expr {double(round(1000000/$dphytx_ip_BYTE_CLK_FREQ))/1000}] 
+  set dphytx_ip_EXT_PLL_PERIOD   [expr {double(round(1000000/$dphytx_ip_TX_LINE_RATE_PER_LANE))/1000}] 
+
+#-- Local Parameters
+  set WR_1P8MAXDLY [expr {$dphytx_ip_BYTE_PERIOD*1.8}]
+
+#-------------------------------------------------------------------------------
+# SECTION : LOCATION (Evaluation Board - LAV-AT-E70-EVN-ES1)
+#------------------------------------------------------------------------------- 
+if {$TGTBOARD == "EVALBOARD"} {
+  #-----------
+  # VOLTAGES
+  #-----------
+  ldc_set_vcc -bank 7 1.2
+  ldc_set_vcc -bank 6 1.8
+  ldc_set_sysconfig {CONFIGIO_VOLTAGE_BANK1=3.3 CONFIGIO_VOLTAGE_BANK2=3.3}
+  #-----------
+  # D-PHY
+  #-----------
+  ldc_set_location -site {AP22} [get_ports rx_clk_p_io]
+  ldc_set_location -site {AH21} [get_ports tx_clk_p_io]
+  ldc_set_location -site {AN19} [get_ports {rx_d_p_io[0]}]
+  ldc_set_location -site {AL20} [get_ports {tx_d_p_io[0]}]
+  if {$dphyrx_ip_NUM_RX_LANE > 1} {
+   ldc_set_location -site {AM21} [get_ports {rx_d_p_io[1]}]
+  }
+  if {$dphyrx_ip_NUM_RX_LANE > 2} {
+    ldc_set_location -site {AJ22} [get_ports {rx_d_p_io[2]}]
+  }
+  if {$dphyrx_ip_NUM_RX_LANE > 3} {
+    ldc_set_location -site {AK21} [get_ports {rx_d_p_io[3]}]
+  }
+
+  if {$dphytx_ip_NUM_TX_LANE > 1} {
+   ldc_set_location -site {Y17} [get_ports {tx_d_p_io[1]}]
+  }
+  if {$dphytx_ip_NUM_TX_LANE > 2} {
+    ldc_set_location -site {AF19} [get_ports {tx_d_p_io[2]}]
+  }
+  if {$dphytx_ip_NUM_TX_LANE > 3} {
+    ldc_set_location -site {AM23} [get_ports {tx_d_p_io[3]}]
+  }
+  
+  #-----------
+  # System
+  #-----------
+  # CLKREF125MHz disable in Avant evaluation board
+  ldc_set_location -site {AL11} [get_ports refclk_eval_dis_o]
+  # On-board oscillator in Eval board (Requires VCCIO = 1.8 V), bank 6
+  ldc_set_location -site {AL10} [get_ports refclk_i]
+  # PUSHBUTTON1, SW1, bank 6
+  ldc_set_location -site {AC17} [get_ports reset_n_i]
+  # PUSHBUTTON2, SW4, bank 6
+  ldc_set_location -site {AC16} [get_ports recon_en_n_i]
+  # DIP_SW3, bank 6
+  ldc_set_location -site {AL16} [get_ports {insert_err_i}]
+  # DIP_SW4, bank 6
+  ldc_set_location -site {AM16} [get_ports {pattmode_i}]
+  # DIP_SW5, bank 6
+  ldc_set_location -site {AB16} [get_ports {recon_numlane_i[0]}]
+  # DIP_SW6, bank 6
+  ldc_set_location -site {AB17} [get_ports {recon_numlane_i[1]}]
+  # LED_8, D22, Red, bank 6
+  ldc_set_location -site {AN15} [get_ports data_chk_o]
+  # LED_9, D23, Red, bank 6
+  ldc_set_location -site {AH17} [get_ports data_err_o]
+  # LED_10, D24, Red, bank 6
+  ldc_set_location -site {AG17} [get_ports csr_err_o]
+  # LED_11, D25, Red, bank 6
+  ldc_set_location -site {AM14} [get_ports csr_chk_o]
+  # LED_12, D26, Red, bank 6
+  ldc_set_location -site {AL14} [get_ports data_to_err_o]
+  # 
+  # Bank 6 = v1.8
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {refclk_eval_dis_o}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {refclk_i}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {reset_n_i}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {data_chk_o}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {data_err_o}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {csr_err_o}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {csr_chk_o}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {data_to_err_o}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {insert_err_i}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {pattmode_i}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {recon_numlane_i[0]}]
+  ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {recon_numlane_i[1]}]
+}
+
+#-------------------------------------------------------------------------------
+# SECTION : CLOCK CONSTRAINTS
+#------------------------------------------------------------------------------- 
+
+#----- CLOCKS
+#      Clocks defined in this sample PDC are for evaluation purposes and only 
+#      serves as guidance. You must define all the clocks in the top-level PDC.
+#      Constraints will depend on how you generated the clocks. 
+#      If clock is generated by a Lattice PLL, it is expected that those output
+#      clocks will already have an automatically generated constraints.
+
+#-- PLL Reference clock
+  create_clock -name {refclk_i} -period $PLL_REFCLK_PER [get_ports refclk_i]
+#-- DPHY CLOCK
+  create_clock -name {rx_clk_p_io} -period $dphyrx_ip_DPHY_CLK_PERIOD [get_ports rx_clk_p_io]
+#-
+
+#----- OTHERS
+#-- 
+set_false_path -through [get_nets pll_0_lock_w]
+set_false_path -to      [get_pins -hierarchical {*c_dchk_en_q*/D}]
+set_false_path -to      [get_pins -hierarchical {dchken_rxsync/lscc_cdc_inst/base_sync_mode.u_lscc_sync/*.dout_cc/D}]
+set_max_delay -datapath_only -from [get_pins -hierarchical {dchken_rxsync/lscc_cdc_inst/base_sync_mode.u_lscc_sync/*.dout*/Q}] \
+                             -to   [get_pins -hierarchical {data_checker_inst/byte_check_inst/fifo_wren_r*/SP}] $WR_1P8MAXDLY
+# False paths when dynamic reconfiguration is enabled.
+if {($dphyrx_ip_LMMI == "ON" || $dphytx_ip_LMMI == "ON")} {
+  set_false_path -through [get_nets -hierarchical {*dyn_rst_rxip_w}] \
+                 -to [get_pins -hierarchical {*/lscc_reset_inst/async_reset_mode.u_lscc_reset_async/rstn_sync*/CD}]
+  set_false_path -through [get_nets -hierarchical {*dyn_rst_txip_w}] \
+                 -to [get_pins -hierarchical {*/lscc_reset_inst/async_reset_mode.u_lscc_reset_async/rstn_sync*/CD}]
+  set_false_path -through [get_nets -hierarchical {*dyn_rst_txgen_w}] \
+                 -to [get_pins -hierarchical {*/lscc_reset_inst/async_reset_mode.u_lscc_reset_async/rstn_sync*/CD}]
+}
+set_false_path -from [get_pins -hierarchical {*val_num_lane_r*/Q}] \
+               -to  [get_pins -hierarchical {data_checker_inst/byte_check_inst/cfg_lane_r*/D}]
+set_false_path -from [get_pins -hierarchical {*val_num_lane_r*/Q}] \
+               -to  [get_pins -hierarchical {stim_gen_inst/byte_gen_inst/cfg_dwidth_q*/D}]
+

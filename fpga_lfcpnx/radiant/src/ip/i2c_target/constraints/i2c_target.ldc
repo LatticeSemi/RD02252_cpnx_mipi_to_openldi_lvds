@@ -1,0 +1,26 @@
+set device "LFCPNX-100"
+set device_int "jd5d80"
+set package "LFG672"
+set package_int "LFG672"
+set speed "7_High-Performance_1.0V"
+set speed_int "10"
+set operation "Industrial"
+set family "LFCPNX"
+set architecture "jd5d00"
+set partnumber "LFCPNX-100-7LFG672I"
+set WRAPPER_INST "lscc_i2c_slave_inst"
+set APB_ENABLE 1
+set REMOVE_TRISTATE 0
+set ADDR_MODE 7
+set FAMILY "LFCPNX"
+set SLAVE_ADDR "7'h51"
+set STOP_DET_MODE 0
+set SYS_CLOCK_FREQ 50
+set SDA_REG_DEPTH 0
+set FIFO_DEPTH 16
+set FIFO_IMPL "LUT"
+set TX_FIFO_AE_FLAG 2
+set RX_FIFO_AF_FLAG 14
+
+
+## Refer to the generated Post-Synthesis constraints at eval/constraint.pdc

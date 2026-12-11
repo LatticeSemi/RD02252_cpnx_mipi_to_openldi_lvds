@@ -1,0 +1,212 @@
+#-------------------------------------------------------------------------------
+# Generated IP Settings
+# LDC File: C:\Users\wquee\Git\RD02252_cpnx_mipi_to_openldi_lvds\fpga_lfcpnx\radiant\src\ip\byte2pix\constraints\byte2pix.ldc
+#-------------------------------------------------------------------------------
+set byte2pix_device "LFCPNX-100"
+set byte2pix_device_int "jd5d80"
+set byte2pix_package "LFG672"
+set byte2pix_package_int "LFG672"
+set byte2pix_speed "7_High-Performance_1.0V"
+set byte2pix_speed_int "10"
+set byte2pix_operation "Industrial"
+set byte2pix_family "LFCPNX"
+set byte2pix_architecture "jd5d00"
+set byte2pix_partnumber "LFCPNX-100-7LFG672I"
+set byte2pix_WRAPPER_INST "lscc_byte2pixel_inst"
+set byte2pix_FAMILY "LFCPNX"
+set byte2pix_RX_TYPE "CSI-2"
+set byte2pix_DSI_MODE "NONBURST_PULSES"
+set byte2pix_NUM_RX_LANE 4
+set byte2pix_RX_GEAR 8
+set byte2pix_BYTE_CLK_FREQ 25.000000
+set byte2pix_AXI4_RX "OFF"
+set byte2pix_SLAVE_DATA_W 56
+set byte2pix_NUM_TX_CH_INPUT 2
+set byte2pix_NUM_TX_CH 1
+set byte2pix_DT "6'h2D"
+set byte2pix_DT_OLD "6'h2D"
+set byte2pix_PD_BUS_WIDTH 28
+set byte2pix_CTRL_POL "POSITIVE"
+set byte2pix_VSA 5
+set byte2pix_HSA 8
+set byte2pix_SYNC_DELAY 5
+set byte2pix_SYNC_DELAY_CNTR_W 3
+set byte2pix_PIX_CLK_FREQ 28.571700
+set byte2pix_AXI4_TX "NATIVE"
+set byte2pix_MASTER_ACTDATA_W 30
+set byte2pix_MASTER_DATA_W 32
+set byte2pix_BYTE_SWAP "OFF"
+set byte2pix_BYTE_SWAP_UVSI "OFF"
+set byte2pix_UVSI_DATA_TYPE "RAW14"
+set byte2pix_CPP 1
+set byte2pix_BPC 14
+set byte2pix_BPC_RED 1
+set byte2pix_BPC_GREEN 1
+set byte2pix_BPC_BLUE 1
+set byte2pix_TD_WD_OUT 16
+set byte2pix_THRESHOLD 4
+set byte2pix_PIX_FIFO_DEPTH 16
+set byte2pix_PIX_FIFO_ADDR_WIDTH 4
+set byte2pix_FIFO_IMPL "HARD_IP"
+set byte2pix_WORD_CNT 3360
+set byte2pix_DEBUG_EN "OFF"
+set byte2pix_REG_INT "OFF"
+set byte2pix_NUM_PIXELS 2
+set byte2pix_FRAMES_CNT 1
+set byte2pix_LINES_CNT 1
+
+#-------------------------------------------------------------------------------
+# Evaluation Constraints
+#-------------------------------------------------------------------------------
+#------------------------------------------------------------------------------------------
+# GENERAL NOTES
+#------------------------------------------------------------------------------------------
+#This file contains 2 sections:
+#
+# Section 1 : SETTINGS
+#  This section is provided to compliment Section 2. This is for evaluation purposes only.
+#  You must define the correct clock targets based on system-level design.
+#
+# Section 2: EVALUATION
+#  This section is provided for evaluation purposes only of the IP and should be used as a
+#  starting point for constaints of the system-level design. This will serves as a guide
+#  on how constrain the IP.
+#
+#------------------------------------------------------------------------------------------
+
+
+#------------------------------------------------------------------------------------------
+# Section 1: SETTINGS (to be used for evaluation)
+#------------------------------------------------------------------------------------------
+
+
+#-- For AXI4-Lite clock, you must manually constrain this based on actual usage. --# 
+#-- Sample is currently set to 10ns which is equivalent to 100MHz.               --#
+set byte2pix_AXI4_LITE_PRD 10
+
+#-- With IP-Related Parameters
+set byte2pix_BYTECLK_PERIOD [expr {double(round(1000000/$byte2pix_BYTE_CLK_FREQ))/1000}]
+set byte2pix_PIXELCLK_PERIOD [expr {double(round(1000000/$byte2pix_PIX_CLK_FREQ))/1000}]  
+
+#------------------------------------------------------------------------------------------
+# Section 2: EVALUATION
+#------------------------------------------------------------------------------------------
+
+#-- CLOCKS
+#   Clocks defined in this sample PDC are for evaluation purposes and only serves as a 
+#   guidance. All clocks should be defined in the top-level PDC.
+#--
+
+# -- AXI4-STREAM RECEIVER CLOCK --#
+if {$byte2pix_AXI4_RX=="ON"} {
+  create_clock -name {axis_sclk_i} -period $byte2pix_BYTECLK_PERIOD [get_ports axis_sclk_i]
+} else {
+  create_clock -name {clk_byte_i} -period $byte2pix_BYTECLK_PERIOD [get_ports clk_byte_i]
+}
+
+# -- AXI4-STREAM TRANSMITTER CLOCK -- #
+if {$byte2pix_AXI4_TX=="AXI4_TX_LEGACY"} {
+  create_clock -name {axis_mclk_i} -period $byte2pix_PIXELCLK_PERIOD [get_ports axis_mclk_i]
+} else {
+  create_clock -name {clk_pixel_i} -period $byte2pix_PIXELCLK_PERIOD [get_ports clk_pixel_i]
+}
+
+#-- AXI4-LITE CLOCK -- #
+if {$byte2pix_REG_INT=="AXI4_LITE"} {
+  create_clock -name {axil_clk_i} -period $byte2pix_AXI4_LITE_PRD [get_ports axil_clk_i]
+}
+
+#----- VIRTUAL IOS
+#      Below ports are usually not brought as top-level ports in system-level
+#      applications and set as Virtual IOs to pass Map for evaluation purposes.
+
+ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports sp_en_i]
+ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp_av_en_i]
+
+if {$byte2pix_NUM_RX_LANE == 4 && $byte2pix_RX_GEAR == 16} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports sp2_en_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp2_av_en_i]
+}
+
+if {$byte2pix_AXI4_RX == "OFF"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports dt_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports wc_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports payload_en_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports payload_i*]
+  if {$byte2pix_NUM_RX_LANE == 4 && $byte2pix_RX_GEAR == 16} {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports dt2_i*]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports wc2_i*]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp2_av_en_i]
+  }
+} else {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_svalid_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_sready_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_sdata_i*]
+
+}
+
+if {$byte2pix_REG_INT == "ON"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_awvalid_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_awready_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_wvalid_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_wready_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_bready_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_bvalid_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_arvalid_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_arready_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_rready_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_rvalid_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_awaddr_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_wdata_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_wstrb_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_bresp_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_araddr_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_rdata_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports s_axil_rresp_o*]
+}
+
+if {$byte2pix_AXI4_TX == "AXI4_TX_LEGACY"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_mready_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_mvalid_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_mdata_o*]
+  if {$byte2pix_RX_TYPE == "DSI"} {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports vsync_o]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports hsync_o]
+  } else {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports fv_o]
+  }
+} 
+
+if {$byte2pix_AXI4_TX == "UVSI_TX"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_vid_tready_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_vid_tvalid_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_vid_tlast_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_vid_tdata_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_vid_tuser_o*]
+}
+
+if {$byte2pix_AXI4_TX == "NATIVE"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports p_odd_o*]
+  if {$byte2pix_RX_TYPE == "DSI"} {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports vsync_o]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports hsync_o]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports de_o]
+    if {($byte2pix_DT == "6'h3E" ||  $byte2pix_DT == "6'h1E" || $byte2pix_DT == "6'h0E" || $byte2pix_DT == "6'h2E")} {
+      ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pd_red_o*]
+      ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pd_green_o*]
+      ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pd_blue_o*]
+    } else {
+      ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pd_o*]
+    }
+  } else {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports fv_o]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lv_o]
+    if {($byte2pix_DT == "6'h24" || $byte2pix_DT == "6'h22")} {
+      ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pd_red_o*]
+      ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pd_green_o*]
+      ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pd_blue_o*]
+    } else {
+      ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pd_o*]
+    }
+  }
+}

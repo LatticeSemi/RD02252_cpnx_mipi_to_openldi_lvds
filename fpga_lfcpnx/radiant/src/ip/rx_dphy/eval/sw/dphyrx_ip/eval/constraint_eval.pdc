@@ -1,0 +1,293 @@
+#-------------------------------------------------------------------------------
+# Generated IP Settings
+# LDC File: \sw\dphyrx_ip\constraints\dphyrx_ip.ldc
+#-------------------------------------------------------------------------------
+set dphyrx_ip_device "LAV-AT-E70"
+set dphyrx_ip_device_int "ap6a400ce"
+set dphyrx_ip_package "LFG1156"
+set dphyrx_ip_package_int "LFG1156"
+set dphyrx_ip_speed "3"
+set dphyrx_ip_speed_int "3"
+set dphyrx_ip_operation "Commercial"
+set dphyrx_ip_family "LAV-AT"
+set dphyrx_ip_architecture "ap6a00b"
+set dphyrx_ip_partnumber "LAV-AT-E70-3LFG1156C"
+set dphyrx_ip_WRAPPER_INST "lscc_dphy_rx_inst"
+set dphyrx_ip_FAMILY "LAV-AT"
+set dphyrx_ip_DEVICE "LAV-AT-E70"
+set dphyrx_ip_SIM_MODE 0
+set dphyrx_ip_RX_TYPE "CSI2"
+set dphyrx_ip_DPHY_RX_IP "LATTICE"
+set dphyrx_ip_NUM_RX_LANE 4
+set dphyrx_ip_RX_GEAR 8
+set dphyrx_ip_DESKEW_EN "DISABLED"
+set dphyrx_ip_BYTECLK_MHZ 100
+set dphyrx_ip_BYTECLK_MHZ_FLOAT 100.000000
+set dphyrx_ip_RX_LP_M_FACTOR 1
+set dphyrx_ip_RX_LP_D_FACTOR 40
+set dphyrx_ip_RX_CLK_MODE "HS_ONLY"
+set dphyrx_ip_SYNCCLK_MHZ 100.000000
+set dphyrx_ip_HSEL "DISABLED"
+set dphyrx_ip_DYN_DEL_EN "OFF"
+set dphyrx_ip_DDRDLL_EN "OFF"
+set dphyrx_ip_DDRDLL_SHARE "OFF"
+set dphyrx_ip_DYN_SEQ_ON "OFF"
+set dphyrx_ip_TEST_PATTERN "0b10000000001000000000000000000000"
+set dphyrx_ip_CIL_BYPASS "CIL_BYPASSED"
+set dphyrx_ip_LANE_ALIGN "ON"
+set dphyrx_ip_PARSER "ON"
+set dphyrx_ip_AXI4 "OFF"
+set dphyrx_ip_LMMI "ON"
+set dphyrx_ip_CSRCMD_IMPL "SYNC"
+set dphyrx_ip_CRC_CHECK "ON"
+set dphyrx_ip_DYNAMIC_RECONFIG "ON"
+set dphyrx_ip_REF_DT "6'h30"
+set dphyrx_ip_VCX_ON "OFF"
+set dphyrx_ip_BACK2BACK "OFF"
+set dphyrx_ip_DROP_NULL "OFF"
+set dphyrx_ip_DATA_SETTLE_CYC 9
+set dphyrx_ip_T_DATA_SETTLE_INT 11
+set dphyrx_ip_T_DATA_SETTLE "0b001011"
+set dphyrx_ip_T_CLK_SETTLE_INT 15
+set dphyrx_ip_T_CLK_SETTLE "0b001111"
+set dphyrx_ip_DYN_DATSETTLE "OFF"
+set dphyrx_ip_FIFO_DEPTH 4
+set dphyrx_ip_FIFO_TYPE "HARD_IP"
+set dphyrx_ip_RX_FIFO "ON"
+set dphyrx_ip_RX_FIFO_TYPE "PINGPONG"
+set dphyrx_ip_RX_FIFO_IMPL "EBR"
+set dphyrx_ip_RX_FIFO_DEPTH 512
+set dphyrx_ip_NUM_QUE_ENT 4
+set dphyrx_ip_RX_FIFO_PKT_DLY 8
+set dphyrx_ip_RX_FIFO_CTR_WIDTH 3
+set dphyrx_ip_FR_FIFO_CLKMODE "DC"
+set dphyrx_ip_FIFO_IF "ALIGNED"
+set dphyrx_ip_RX_FIFO_MISC "OFF"
+set dphyrx_ip_DELAYB_DELMODE "ECLK_CENTERED"
+set dphyrx_ip_DELAYB_COARSEDEL "0NS"
+set dphyrx_ip_DELAYB_DELVAL "50"
+set dphyrx_ip_CTRL_DYNDEL "OFF"
+
+#-------------------------------------------------------------------------------
+# GENERAL NOTES
+#
+# This file contains 2 sections:
+#
+# Section 1: Settings
+#   This section is provided to complement Section 2. This is for evaluation
+#   purposes only. You must define the correct clock targets based on system-
+#   level design.
+#
+# Section 2: Evaluation Part
+#   This section is provided for evaluation purposes only of the IP and should 
+#   be used to give you starting point for constraints of the system-level
+#   design. You need to provide proper timing and physical design constraints 
+#   to ensure that your design meets the desired performance goals on the FPGA.
+#
+#-------------------------------------------------------------------------------
+
+
+
+
+#-------------------------------------------------------------------------------
+# SECTION 1: SETTINGS (for evaluation)
+#------------------------------------------------------------------------------- 
+#-- Timing performance margin check
+#   The 10% margin in fabric clocks is intended solely for evaluation purposes. 
+#   In actual project scenarios, it is at your discretion to determine the 
+#   appropriate  margin and approach for achieving timing closure, based on 
+#   design requirements and constraints.
+#   CLNX hard DPHY LMMI: 65MHz max speed
+#   Nexus: 200MHz max fabric speed
+#   Avant: 250MHz max fabric speed
+
+  set dphyrx_ip_HIPLMMICLK_MHZ_MAX 64.935
+  set dphyrx_ip_BYTECLK_MHZ_FLOAT_OG [expr {double($dphyrx_ip_BYTECLK_MHZ_FLOAT*1.0)}]
+
+  set dphyrx_ip_SYNCCLK_MHZ_MAR       [expr {double($dphyrx_ip_SYNCCLK_MHZ*1.10)}]
+  if {$dphyrx_ip_FAMILY != "LAV-AT" && $dphyrx_ip_SYNCCLK_MHZ_MAR > 200} {
+    set dphyrx_ip_SYNCCLK_MHZ_MAR 200.0
+  }
+
+  set dphyrx_ip_BYTECLK_MHZ_FLOAT_MAR [expr {double($dphyrx_ip_BYTECLK_MHZ_FLOAT*1.10)}]
+  if {$dphyrx_ip_FAMILY != "LAV-AT" && $dphyrx_ip_BYTECLK_MHZ_FLOAT_MAR > 200} {
+    set dphyrx_ip_BYTECLK_MHZ_FLOAT_MAR 200.0
+  }
+
+#-- No IP Related Parameters
+#   You must manually constrain this based on actual usage.
+#   Sample is currently set to SYNC_CLK frequency. 
+  set dphyrx_ip_LPCTRL_CLK_PERIOD [expr {double(round(1000000/$dphyrx_ip_SYNCCLK_MHZ_MAR))/1000}]
+  if {$dphyrx_ip_DPHY_RX_IP != "LATTICE" && $dphyrx_ip_SYNCCLK_MHZ_MAR > $dphyrx_ip_HIPLMMICLK_MHZ_MAX} {
+    set dphyrx_ip_LMMI_CLK_PERIOD [expr {double(round(1000000/$dphyrx_ip_HIPLMMICLK_MHZ_MAX))/1000}]
+  } else {
+    set dphyrx_ip_LMMI_CLK_PERIOD [expr {double(round(1000000/$dphyrx_ip_SYNCCLK_MHZ_MAR))/1000}]
+  }
+
+#-- With IP-Related Parameters
+#   IO limit is based on device datasheet
+  set dphyrx_ip_BYTE_CLK_PERIOD     [expr {(1000/$dphyrx_ip_BYTECLK_MHZ_FLOAT_MAR)}]
+  set dphyrx_ip_BYTE_CLK_PERIOD_OG  [expr {(1000/$dphyrx_ip_BYTECLK_MHZ_FLOAT_OG)}]
+  set dphyrx_ip_SYNC_CLK_PERIOD     [expr {double(round(1000000/$dphyrx_ip_SYNCCLK_MHZ_MAR))/1000}]
+  set dphyrx_ip_DPHY_CLK_PERIOD     [expr {$dphyrx_ip_BYTE_CLK_PERIOD_OG*2/$dphyrx_ip_RX_GEAR}]
+
+
+
+
+#-------------------------------------------------------------------------------
+# SECTION 2: EVALUATION
+#------------------------------------------------------------------------------- 
+
+#----- VIRTUAL IOS
+#      Below ports are usually not brought as top-level ports in system-level
+#      applications and set as Virtual IOs to pass Map for evaluation purposes.
+
+if {$dphyrx_ip_PARSER == "ON"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp_en_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp_av_en_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports sp_en_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports dphy_cfg_num_lanes_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports dphy_rxdatawidth_hs_o*]
+
+  if {$dphyrx_ip_LMMI == "OFF"} {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports ref_dt_i*]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports rxcsr_vcx_on_i]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports rxcsr_dropnull_i]
+  }
+
+  if {$dphyrx_ip_RX_GEAR == 8} {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports bd_o*]
+  } 
+}
+
+if {$dphyrx_ip_LMMI == "ON"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_resetn_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_wdata_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_rdata_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_rdata_valid_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_wr_rdn_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_offset_i*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_request_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lmmi_ready_o]
+}
+
+if {$dphyrx_ip_CIL_BYPASS != "CIL_ENABLED"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp_d_rx_n_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp_d_rx_p_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports hs_sync_o]
+}
+
+if {$dphyrx_ip_CIL_BYPASS != "CIL_ENABLED" && $dphyrx_ip_RX_TYPE == "DSI"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp_d0_tx_n_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp_d0_tx_p_i]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports lp_d0_tx_en_i]
+}
+
+if {($dphyrx_ip_DPHY_RX_IP != "LATTICE")} {
+
+  if {$dphyrx_ip_CIL_BYPASS != "CIL_ENABLED"} {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports tx_rdy_i]
+  }
+} else {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports pll_lock_i]
+}
+
+if {$dphyrx_ip_AXI4 != "OFF"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports axis_*]
+}
+
+if {$dphyrx_ip_PARSER == "ON" && ($dphyrx_ip_AXI4 == "OFF")} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {dt_o*}]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {ecc_o*}]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {vc_o*}]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {wc_o*}]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports payload_en_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports payload_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports payload_bytevld_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports payload_crc_o*]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports payload_crcvld_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports ecc_check_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports ecc_byte_error_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports ecc_1bit_error_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports ecc_2bit_error_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {vcx_o*}]
+
+  if {$dphyrx_ip_RX_GEAR == 16 && $dphyrx_ip_NUM_RX_LANE==4} {
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {dt2_o*}]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {ecc2_o*}]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {vc2_o*}]
+    ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {wc2_o*}]
+  }
+}
+
+if {$dphyrx_ip_PARSER == "OFF" && ($dphyrx_ip_AXI4 == "OFF")} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports capture_en_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {bd*_o*}]
+}
+
+if {$dphyrx_ip_CRC_CHECK == "ON"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports crc_error_o]
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports crc_check_o]
+}
+
+
+if {$dphyrx_ip_DPHY_RX_IP == "LATTICE" || $dphyrx_ip_CIL_BYPASS == "CIL_ENABLED"} {
+  ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports sync_rst_i]
+}
+
+#----- 
+
+
+#----- CLOCKS
+#      Clocks defined in this sample PDC are for evaluation purposes and only 
+#      serves as guidance. You must define all the clocks in the top-level PDC.
+#      Constraints will depend on how you generated the clocks. 
+#      If clock is generated by a Lattice PLL, it is expected that those output
+#      clocks will already have an automatically generated constraints.
+
+#-- DPHY CLOCK
+  create_clock -name {clk_p_io} -period $dphyrx_ip_DPHY_CLK_PERIOD [get_ports clk_p_io]
+#-
+
+#-- LP_CTRL CLOCK
+  if {$dphyrx_ip_RX_CLK_MODE == "HS_LP" && $dphyrx_ip_CIL_BYPASS != "CIL_ENABLED"} {
+    create_clock -name {clk_lp_ctrl_i} -period $dphyrx_ip_LPCTRL_CLK_PERIOD [get_ports clk_lp_ctrl_i]
+  }
+#-
+
+#-- FREE RUNNING BYTE CLOCK
+  create_clock -name {clk_byte_fr_i} -period $dphyrx_ip_BYTE_CLK_PERIOD [get_ports clk_byte_fr_i] 
+#-
+
+#-- SYNC CLOCK
+if {$dphyrx_ip_DPHY_RX_IP == "LATTICE" || $dphyrx_ip_CIL_BYPASS == "CIL_ENABLED"} {
+  create_clock -name {sync_clk_i} -period $dphyrx_ip_SYNC_CLK_PERIOD [get_ports sync_clk_i] 
+}
+#-
+
+#-- LMMI CLOCK
+if {$dphyrx_ip_LMMI == "ON"} {
+  create_clock -name {lmmi_clk_i} -period $dphyrx_ip_LMMI_CLK_PERIOD [get_ports lmmi_clk_i] 
+}
+#-
+
+#-- GENERATED CLOCKS
+# These byte clocks from hard D-PHY block should be automatically generated by 
+# Radiant SW when hard D-PHY is selected. They may take different clock names 
+# based on SW naming unless you manually define them to overwrite. Below
+# are samples on how to manually define them.
+#
+#  if {($dphyrx_ip_DPHY_RX_IP != "LATTICE")} {
+#      if {($dphyrx_ip_CIL_BYPASS != "CIL_ENABLED")} {
+#        create_generated_clock -name {clk_byte_hs_o} -source [get_pins -hierarchical lscc_dphy_rx_inst/NOCIL_TOP.u_dphy_rx_core/u_dphy_rx_wrap/HARD_RX.NO_CIL.dphy_rx_nocil.DPHY_inst/CKP] -divide_by [expr {$dphyrx_ip_RX_GEAR/2}] \
+#          [get_pins -hierarchical lscc_dphy_rx_inst/NOCIL_TOP.u_dphy_rx_core/u_dphy_rx_wrap/HARD_RX.NO_CIL.dphy_rx_nocil.DPHY_inst/UCRXWCHS]
+#        create_generated_clock -name {clk_byte_o} -source [get_pins -hierarchical lscc_dphy_rx_inst/NOCIL_TOP.u_dphy_rx_core/u_dphy_rx_wrap/HARD_RX.NO_CIL.dphy_rx_nocil.DPHY_inst/CKP] -divide_by [expr {$dphyrx_ip_RX_GEAR/2}] \
+#          [get_pins -hierarchical lscc_dphy_rx_inst/NOCIL_TOP.u_dphy_rx_core/u_dphy_rx_wrap/HARD_RX.NO_CIL.dphy_rx_nocil.DPHY_inst/URWDCKHS]
+#      } else {
+#        create_generated_clock -name {clk_byte_hs_o} -source [get_pins -hierarchical lscc_dphy_rx_inst/CIL_TOP.u_dphy_rx_core_cil/u_dphy_cil.DPHY_inst/CKP] -divide_by [expr {$dphyrx_ip_RX_GEAR/2}] \
+#          [get_pins -hierarchical lscc_dphy_rx_inst/CIL_TOP.u_dphy_rx_core_cil/u_dphy_cil.DPHY_inst/UCRXWCHS]
+#        create_generated_clock -name {clk_byte_o} -source [get_pins -hierarchical lscc_dphy_rx_inst/CIL_TOP.u_dphy_rx_core_cil/u_dphy_cil.DPHY_inst/CKP] -divide_by [expr {$dphyrx_ip_RX_GEAR/2}] \
+#          [get_pins -hierarchical lscc_dphy_rx_inst/CIL_TOP.u_dphy_rx_core_cil/u_dphy_cil.DPHY_inst/URWDCKHS]
+#      }
+#  }
+#----- 
